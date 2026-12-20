@@ -1,15 +1,15 @@
 {
-  "version": "1.16.2",
-  "publishedAt": "2026-12-20T23:23:12.086Z",
-  "notes": "墨笺 v1.16.2 更新内容\n\n修复检查更新\n- 修复手机「检查更新」失败时误报「无法连接 WebDAV 网盘」的问题：现在会显示「无法连接更新地址，请检查手机网络后重试。」\n- 默认更新地址改为 GitHub Release 资产 `latest.json`；Android 原生 HTTP 客户端新增 HTTPS 重定向跟随（最多 5 次，跨域名不转发认证头），可正确读取 GitHub 资产重定向。\n- 新地址不可用时自动回退到 jsDelivr 和旧 raw 地址，成功后自动记住可用地址；旧版默认 raw 地址自动迁移到新地址。\n- 检查更新失败不会修改坚果云/WebDAV 同步配置；坚果云同步设置和云端数据不受影响。\n\n版本：桌面端与 Android 均为 v1.16.2，Android versionCode 22。",
+  "version": "1.16.3",
+  "publishedAt": "2026-12-20T23:31:33.776Z",
+  "notes": "墨笺 v1.16.3 更新内容\n\n外观跟随系统\n- 设置中的「跟随墨笺」改为「跟随系统」，默认使用跟随系统。\n- 跟随系统时，手机会根据系统的浅色 / 深色模式自动切换应用配色、顶部状态栏和底部手势栏；系统切换后无需重启应用。\n- 仍可在设置中手动固定「浅色」或「深色」；手动选择保存到手机本地，并覆盖系统设置。\n- 手机端自动检查更新改按平台选择来源：Android App 优先读取 GitHub Release 的 latest.json，浏览器 PWA 优先使用支持跨域的 jsDelivr；失败时自动回退，并记住可用地址。\n\n版本：桌面端与 Android 均为 v1.16.3，Android versionCode 23。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.2/InkNote-1.16.2-win-x64.zip",
-    "size": 105884951,
-    "sha256": "8f2d2e87b3b13a7fddaa1c9e4a5a0228bf9e162e5760c843014363febef96b87"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.3/InkNote-1.16.3-win-x64.zip",
+    "size": 105885243,
+    "sha256": "0019f798b53fb05ec3d189349129723f39cafb025dbf0fd71445223821769227"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.2/InkNote-Android-1.16.2.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.3/InkNote-Android-1.16.3.apk",
     "size": 165709,
-    "sha256": "3818171febf42ef4484d211324b87379987b9744922f60d0b03058aabcdd0eaa"
+    "sha256": "4d17eff1af090270eeeaca226ad3e354e25d9fac7bfe126ad99e7795de61802b"
   }
 }

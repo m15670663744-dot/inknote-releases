@@ -1,15 +1,15 @@
 {
-  "version": "1.16.3",
-  "publishedAt": "2026-12-20T23:31:33.776Z",
-  "notes": "墨笺 v1.16.3 更新内容\n\n外观跟随系统\n- 设置中的「跟随墨笺」改为「跟随系统」，默认使用跟随系统。\n- 跟随系统时，手机会根据系统的浅色 / 深色模式自动切换应用配色、顶部状态栏和底部手势栏；系统切换后无需重启应用。\n- 仍可在设置中手动固定「浅色」或「深色」；手动选择保存到手机本地，并覆盖系统设置。\n- 手机端自动检查更新改按平台选择来源：Android App 优先读取 GitHub Release 的 latest.json，浏览器 PWA 优先使用支持跨域的 jsDelivr；失败时自动回退，并记住可用地址。\n\n版本：桌面端与 Android 均为 v1.16.3，Android versionCode 23。",
+  "version": "1.17.0",
+  "publishedAt": "2026-12-20T23:58:23.869Z",
+  "notes": "墨笺 v1.17.0 更新内容\n\n网页剪藏：每次自由选择保存位置\n- 剪藏弹窗新增「保存到」区域，先选笔记本、再选该笔记本下的分区，不再强制保存到固定的「网页剪藏 / 网页」。\n- 第一次打开且未选过位置时，笔记本和分区均不预选，选择完整前无法保存；确定后会把这次选择作为下一次的初始值，仍可随时更改。\n- 保存成功提示会显示实际保存到的「笔记本 / 分区」；新笔记仍会带「网页剪藏」标签，方便筛选。\n- 桌面版新增本机剪藏目的地列表接口（仅固定扩展 ID + 专属请求头可访问）；保存接口支持显式 `target`，并校验所选笔记本/分区仍存在。\n- 右键网页、选中文字或图片快捷保存沿用上一次在弹窗中选择的笔记本与分区；首次需先在弹窗里选择并保存一次。\n- 前端扩展升级到 Edge 网页剪藏 v1.2.0；网页剪藏 v1.1.1 的正文提取修复（百度百科专用清理、今日头条等新闻页链接密度评分）保留。\n\n版本：桌面端与 Android 均为 v1.17.0，Android versionCode 24；Edge 扩展 v1.2.0。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.3/InkNote-1.16.3-win-x64.zip",
-    "size": 105885243,
-    "sha256": "0019f798b53fb05ec3d189349129723f39cafb025dbf0fd71445223821769227"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.17.0/InkNote-1.17.0-win-x64.zip",
+    "size": 105887558,
+    "sha256": "42ac0bbbf577599e6193a8fea340fe85f7dc8ff2ab08fcb44852312c107f8444"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.3/InkNote-Android-1.16.3.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.17.0/InkNote-Android-1.17.0.apk",
     "size": 165709,
-    "sha256": "4d17eff1af090270eeeaca226ad3e354e25d9fac7bfe126ad99e7795de61802b"
+    "sha256": "d1e0acb107d53d657e77437b2da0b87da404889d72b9e5a30b95941856b9a155"
   }
 }

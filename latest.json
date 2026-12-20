@@ -1,15 +1,15 @@
 {
-  "version": "1.16.0",
-  "publishedAt": "2026-12-20T23:09:07.836Z",
-  "notes": "墨笺 v1.16.0 更新内容\n\n手机版界面精简与主题选择\n- 顶部栏移除「已同步」状态、下载更新按钮和被划掉的分区栏；顶部只保留左上主菜单、墨笺品牌和右上角搜索按钮。\n- 点击右上角搜索图标后显示搜索框，输入即可搜索全部笔记标题、正文、标签和所在位置；返回按钮或系统返回键关闭搜索。\n- 「新建」从列表顶部移到底部右侧悬浮显示（带当前位置安全区适配），列表底部增加留白，不遮挡最后一张卡片。\n- 左上角主菜单 →「笔记本」直接进入主界面的「笔记本列表」标签，不再弹出旧版「笔记本与分区」底部面板。\n- 左上角主菜单 →「设置」集中放置「云同步」「检查更新」和外观模式。\n- 新增外观选择：「跟随墨笺」「浅色」「深色」。跟随墨笺沿用桌面同步配色；选择深色会立即切换为暗色并同步更新 Android 状态栏和底部手势栏颜色，选择结果保存在手机本地。\n- 修复搜索图标与搜索输入框重名导致部分 WebView 搜索框无法获得焦点的问题。\n\n版本：桌面端与 Android 均为 v1.16.0，Android versionCode 20。",
+  "version": "1.16.1",
+  "publishedAt": "2026-12-20T23:21:35.031Z",
+  "notes": "墨笺 v1.16.1 更新内容\n\n修复检查更新错误提示与更新地址\n- 「检查更新」失败时，不再错误显示为「无法连接 WebDAV 网盘」；现在会明确提示「无法连接更新地址，请检查手机网络后重试。」Cloud 同步设置与坚果云账号不受影响。\n- 手机默认更新地址改为 GitHub Release 资产：`https://github.com/m15670663744-dot/inknote-releases/releases/latest/download/latest.json`，避免部分手机网络访问 raw.githubusercontent.com 失败。\n- 新地址请求失败或返回内容无效时，自动依次尝试 jsDelivr CDN 与旧 raw 地址；成功后把可用地址记在手机上。\n- 旧版本保存的默认 raw 地址会自动迁移到新地址；自定义的更新地址保持不变。\n- 后续发布脚本会把 latest.json 一并上传为该 Release 的资产。\n\n版本：桌面端与 Android 均为 v1.16.1，Android versionCode 21。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.0/InkNote-1.16.0-win-x64.zip",
-    "size": 105884318,
-    "sha256": "6bfddba3434a5b93845daf0dd38e674ef97b007caa51152b6c202234ae2b277d"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.1/InkNote-1.16.1-win-x64.zip",
+    "size": 105884674,
+    "sha256": "983a7948c9b4edc4ff55c0ca60bf3b6da6fc5ea9d46a3b6ec367cc3ce5030a03"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.0/InkNote-Android-1.16.0.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.1/InkNote-Android-1.16.1.apk",
     "size": 165709,
-    "sha256": "af305c2fa80d8862a671d06ae1bed4f9175b668c6a80a104707dc5754c2e1b7d"
+    "sha256": "7b44e86ab7f84de29452d72ae870e87757657965d75f57d77b8d41e722c5dc55"
   }
 }

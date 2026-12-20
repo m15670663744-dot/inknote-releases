@@ -1,15 +1,15 @@
 {
-  "version": "1.5.1",
-  "publishedAt": "2026-12-20T09:17:10.353Z",
-  "notes": "墨笺 v1.5.1 更新内容\n\n修复 Android 卡死\n- 重做 Android 原生网络桥：更新检查与夸克 WebDAV 的 GET / PROPFIND / MKCOL / PUT 全部改到后台线程执行，结果通过异步回调交回页面。\n- 修复点开 App 后自动检查更新（或自动同步夸克）在离线、网关未启动、GitHub 访问缓慢时，整个界面被同步网络请求阻塞而“卡死”的问题。\n- 更新检查连接超时 8 秒、读取超时 20 秒；WebDAV 连接超时 15 秒，不再无限等待。\n- 适配小米 15 / HyperOS：页面可立即操作，后台检查失败只保持静默，不再冻结 WebView。\n- Android 版本号 1.5.1（versionCode 8），保留 v1.5.0 的全部同步数据与设置。\n\n说明\n- 这次只修复手机端卡死与网络阻塞；桌面版同步逻辑未改动。\n- 如果你手机上的 v1.5.0 已经卡死，请直接从 GitHub Releases 安装 v1.5.1 覆盖即可。",
+  "version": "1.6.0",
+  "publishedAt": "2026-12-20T09:55:54.603Z",
+  "notes": "墨笺 v1.6.0 更新内容\n\n界面优化\n- 左侧导航栏与页面列表默认更窄，把更多空间留给笔记正文；两条分隔线都可以用鼠标拖动调整宽度，宽度会自动记住，重启后保持不变。\n- 「云同步」和「更新」从顶部功能区移入「设置与备份」，不再占用功能区标签。\n- 「AI 助手」保留在「视图」右侧并改为黑色文字；点击后弹出「全文搜索」「总结」「设置 API」三个选项。\n- 品牌图标改为白底紫色图标（桌面端、窗口标题栏、Android 启动图标、手机版和 PWA 图标同步更新）。\n\n自定义界面颜色\n- 设置 → 外观新增界面颜色：白色、蓝色、黑色、紫色。\n- 选择的颜色会保存到同步数据中；电脑推送后，手机同步时会自动切换为同一种颜色和深浅主题。\n- 桌面端右上角的主题切换按钮仍可快速在紫色/黑色之间切换；上次使用的浅色会记住。\n\n其他\n- Android versionCode 9，继续使用同一个签名证书，可覆盖安装旧版并保留数据。\n- 保留 v1.5.1 修复的 Android 异步网络桥，更新检查与夸克 WebDAV 不会阻塞界面。\n- 这次仍使用原有夸克 JSON 快照同步协议；云端以 Markdown 文件夹为唯一存储的改造尚未并入本版。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.5.1/InkNote-1.5.1-win-x64.zip",
-    "size": 116440651,
-    "sha256": "34385d2b767d976e45b953ffeff0cf58896d5b45a98b4ec5c81bee2da327c835"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.6.0/InkNote-1.6.0-win-x64.zip",
+    "size": 116011436,
+    "sha256": "8277b7ce7e1771ba66ebbdfe17c5b18ddde3bab513a696f21013eff9df5544ac"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.5.1/InkNote-Android-1.5.1.apk",
-    "size": 239359,
-    "sha256": "8a2023b6c28d8e008f1dc7f5ba2353af3c24b971ba93e937f3dd256dc99d152a"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.6.0/InkNote-Android-1.6.0.apk",
+    "size": 153421,
+    "sha256": "24104b863aaabca95aba09b5c874ad55fdd5ccfef08be859779b754a3e2dbc7f"
   }
 }

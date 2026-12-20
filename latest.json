@@ -1,15 +1,15 @@
 {
   "version": "1.5.0",
-  "publishedAt": "2026-12-20T08:43:15.252Z",
+  "publishedAt": "2026-12-20T08:44:58.850Z",
   "notes": "墨笺 v1.5.0 更新内容\n\n新增\n- 桌面版功能区新增「更新」按钮：读取 latest.json 检查新版本，展示更新说明并提供下载链接。\n- 启动时自动检查更新（设置过更新地址后），有新版时在「更新」按钮上显示提示点。\n- Android 版右上角新增「更新」按钮，同样支持启动自动检查；点击下载后由浏览器下载新版 APK，覆盖安装即可保留数据。\n- Android App 内置原生 HTTP 更新检查桥，不依赖更新网站的跨域设置。\n- 增加 GitHub Releases 发布脚本与 latest.json 生成工具。\n\n修复\n- 修复夸克 WebDAV 网关 Windows 启动脚本传入不支持的 --port 参数的问题（改用 -p）。\n- 启动脚本会复用本机已保存的夸克网关配置，重启电脑后无需重新粘贴 Cookie（Cookie 过期时仍需重新登录）。\n\n安装\n- Windows：下载 InkNote-1.5.0-win-x64.zip，关闭旧版墨笺后解压替换旧文件；本地笔记与设置不会丢失。\n- Android：下载 InkNote-Android-1.5.0.apk 直接覆盖安装；请使用同一个签名证书。Android 7.0 及以上。\n\n说明\n- 当前更新方式是「检查 → 提示 → 下载 → 手动确认安装」，不是后台静默更新。\n- v1.4.0 及更早版本没有内置更新检查；安装 v1.5.0 后，后续版本会自动检测到。",
   "windows": {
     "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.5.0/InkNote-1.5.0-win-x64.zip",
-    "size": 116439787,
-    "sha256": "4ce9e37142db3f7957e36a9e21e1844673ec4846e9aeefe677bdd2eb75324e2f"
+    "size": 116439838,
+    "sha256": "924c79a0685f3e1a19509e3c9d80408ee48f350da3555cdc5a6ea842a6d5fec1"
   },
   "android": {
     "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.5.0/InkNote-Android-1.5.0.apk",
     "size": 239359,
-    "sha256": "2924d028f905925953d1c2b9538cabf1846ec6774aeff76ea22282589bd075d8"
+    "sha256": "67c618b0bd0aeab61ad886c2df5d884c44d735b96b484ed50bc7494e72260756"
   }
 }

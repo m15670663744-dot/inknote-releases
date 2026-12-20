@@ -1,15 +1,15 @@
 {
-  "version": "1.16.1",
-  "publishedAt": "2026-12-20T23:21:35.031Z",
-  "notes": "墨笺 v1.16.1 更新内容\n\n修复检查更新错误提示与更新地址\n- 「检查更新」失败时，不再错误显示为「无法连接 WebDAV 网盘」；现在会明确提示「无法连接更新地址，请检查手机网络后重试。」Cloud 同步设置与坚果云账号不受影响。\n- 手机默认更新地址改为 GitHub Release 资产：`https://github.com/m15670663744-dot/inknote-releases/releases/latest/download/latest.json`，避免部分手机网络访问 raw.githubusercontent.com 失败。\n- 新地址请求失败或返回内容无效时，自动依次尝试 jsDelivr CDN 与旧 raw 地址；成功后把可用地址记在手机上。\n- 旧版本保存的默认 raw 地址会自动迁移到新地址；自定义的更新地址保持不变。\n- 后续发布脚本会把 latest.json 一并上传为该 Release 的资产。\n\n版本：桌面端与 Android 均为 v1.16.1，Android versionCode 21。",
+  "version": "1.16.2",
+  "publishedAt": "2026-12-20T23:23:12.086Z",
+  "notes": "墨笺 v1.16.2 更新内容\n\n修复检查更新\n- 修复手机「检查更新」失败时误报「无法连接 WebDAV 网盘」的问题：现在会显示「无法连接更新地址，请检查手机网络后重试。」\n- 默认更新地址改为 GitHub Release 资产 `latest.json`；Android 原生 HTTP 客户端新增 HTTPS 重定向跟随（最多 5 次，跨域名不转发认证头），可正确读取 GitHub 资产重定向。\n- 新地址不可用时自动回退到 jsDelivr 和旧 raw 地址，成功后自动记住可用地址；旧版默认 raw 地址自动迁移到新地址。\n- 检查更新失败不会修改坚果云/WebDAV 同步配置；坚果云同步设置和云端数据不受影响。\n\n版本：桌面端与 Android 均为 v1.16.2，Android versionCode 22。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.1/InkNote-1.16.1-win-x64.zip",
-    "size": 105884674,
-    "sha256": "983a7948c9b4edc4ff55c0ca60bf3b6da6fc5ea9d46a3b6ec367cc3ce5030a03"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.2/InkNote-1.16.2-win-x64.zip",
+    "size": 105884951,
+    "sha256": "8f2d2e87b3b13a7fddaa1c9e4a5a0228bf9e162e5760c843014363febef96b87"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.1/InkNote-Android-1.16.1.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.2/InkNote-Android-1.16.2.apk",
     "size": 165709,
-    "sha256": "7b44e86ab7f84de29452d72ae870e87757657965d75f57d77b8d41e722c5dc55"
+    "sha256": "3818171febf42ef4484d211324b87379987b9744922f60d0b03058aabcdd0eaa"
   }
 }

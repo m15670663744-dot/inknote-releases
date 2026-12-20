@@ -1,15 +1,15 @@
 {
-  "version": "1.7.0",
-  "publishedAt": "2026-12-20T10:20:22.729Z",
-  "notes": "墨笺 v1.7.0 更新内容\n\n新增：桌面便签（类似 OneNote 的快速便签）\n- 标题栏新增便签图标；点击后可以「新建便签」或打开已有便签。\n- 便签是独立的小窗口，默认置顶，可以拖动、调整大小、最小化或关闭；适合随手记事时一直留在屏幕旁边。\n- 便签支持标题 + 多行正文，输入后自动保存；关闭时会先保存再退出。\n- 可以在便签窗口内继续新建另一张便签，也可以从便签菜单的「已有便签」列表重新打开。\n- 便签提供黄色、粉色、蓝色、绿色、紫色五种颜色，选择后自动记住；右上角图钉可切换是否置顶。\n- 每张便签其实是一篇普通的 Markdown 页面，保存在新建的「便签」笔记本中，可在墨笺主窗口里继续编辑，也会随原有同步一起到手机。\n- 快捷键：Ctrl + Alt + N 新建便签。\n\n其他\n- Android versionCode 10，继续沿用同一签名，覆盖安装可保留数据。\n- 延续 v1.6.0 的新界面、四种界面颜色和 v1.5.1 的 Android 异步网络修复。\n- 便签是桌面端功能；手机同步后可以在「便签」笔记本中查看和编辑这些笔记。",
+  "version": "1.8.0",
+  "publishedAt": "2026-12-20T10:37:00.694Z",
+  "notes": "墨笺 v1.8.0 更新内容\n\n更像 OneNote 的简洁布局\n- 左侧导航栏只保留笔记本 → 分区树；原来的「快速访问」「标签」「本地存储」卡片移到顶部功能区「AI 助手」右侧。\n- 顶部快速访问栏包含：所有笔记、最近编辑、收藏夹、回收站、标签、打开数据文件夹，并保留对应数量。\n- 点「标签」会在顶部弹出标签列表，选择标签即可筛选；本地存储卡片不再占用左侧空间。\n- 页面列表（中栏）改成 OneNote 风格的紧凑标题列表：每一行只显示一个标题，不再显示正文摘要、更新时间、标签、收藏星标或路径。\n- 中栏顶部不再显示大号的「分区 / 笔记名 / 篇数」标题，只保留「添加页」、排序与更多操作，并大幅变窄。\n- 中栏默认宽度约 160px（原来 240px），旧版的宽度设置会自动收窄到不超过 160px；仍可拖动分隔线自行调宽调窄，新的宽度会保存。\n- 右侧笔记正文区域不变，继续只显示当前笔记内容。\n\n其他\n- 继续保留桌面便签、四种界面颜色、云端同步、更新检查与 Android v1.5.1 的异步网络修复。\n- Windows 和 Android 版本均为 v1.8.0；Android versionCode 11。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.7.0/InkNote-1.7.0-win-x64.zip",
-    "size": 116020994,
-    "sha256": "81b4019379f0f52a3355ff81f9162449e02a1edf4f0ab305a0133678388d6009"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.8.0/InkNote-1.8.0-win-x64.zip",
+    "size": 116022077,
+    "sha256": "3d3c74feea8d1a9dc5b97a7dd3f5337af6c7d43fb678e598406278c453243cad"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.7.0/InkNote-Android-1.7.0.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.8.0/InkNote-Android-1.8.0.apk",
     "size": 153421,
-    "sha256": "e7480c2328ee88c82eb3becf3fa82bc3974d25d067b676fcd2a763bebb7ef351"
+    "sha256": "3293c16ecd8f67aef9f7e4ab830a306c52e5616e91b078a28becd963bc170a86"
   }
 }

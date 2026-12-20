@@ -1,15 +1,15 @@
 {
-  "version": "1.12.0",
-  "publishedAt": "2026-12-20T11:52:03.990Z",
-  "notes": "墨笺 v1.12.0 更新内容\n\n便签画布：直接在便签上编辑\n- 点击便签的标题或正文即可直接输入，不再弹出二级编辑弹窗。\n- 便签高度会随着文字自动增长，正文有多长，便签就有多长，不再在 230 像素处截断。\n- 修改自动保存到原本的 Markdown 页面，并照常同步。\n- 长按拖动时间从约 0.18 秒缩短到约 0.09 秒；普通点击仍然是在便签内定位文字。\n- 右键菜单新增「锁定便签 / 解锁便签」。锁定后便签不能移动、不能直接编辑，左上角会显示图钉；解锁后恢复。\n- 锁定状态会保存到工作区并随同步保留；仍然可以右键修改颜色或选择「悬浮在桌面」。\n- 桌面端与 Android 版本均为 v1.12.0，Android versionCode 15。",
+  "version": "1.12.1",
+  "publishedAt": "2026-12-20T11:58:24.990Z",
+  "notes": "墨笺 v1.12.1 更新内容\n\n便签画布文字清晰度修复\n- 修复便签画布在缩放、平移或使用「适应」后文字发糊的问题。\n- 画布缩放从 GPU 图层 transform 改为浏览器原生 CSS zoom：文字会按当前缩放比例重新排版和光栅化，不再把低分辨率图层拉伸放糊。\n- 便签拖动、滚轮缩放、拖动空白处平移、便签内直接编辑、锁定图钉和原有的缩放比例保存状态都保持不变。\n- 桌面端与 Android 版本均为 v1.12.1，Android versionCode 16。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.12.0/InkNote-1.12.0-win-x64.zip",
-    "size": 105875874,
-    "sha256": "a88d60cad4b456b032224b226ff1e508a58b29b05fc0113a60d5739406b59d72"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.12.1/InkNote-1.12.1-win-x64.zip",
+    "size": 105876180,
+    "sha256": "9ed6d420d2928be3cee94e927485b2c813c0da23f7f5c609f7d1263e36d5952c"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.12.0/InkNote-Android-1.12.0.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.12.1/InkNote-Android-1.12.1.apk",
     "size": 157517,
-    "sha256": "d55c3831ec6de82d97ddb2cd1988fda642d591cb8b08a624ee69f019aa91e675"
+    "sha256": "3ba946118409d9662a6d724dbfa78c4e751498ece1e844c8ea51cd1515c96c1b"
   }
 }

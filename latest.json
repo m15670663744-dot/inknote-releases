@@ -1,15 +1,15 @@
 {
-  "version": "1.9.0",
-  "publishedAt": "2026-12-20T10:55:07.856Z",
-  "notes": "墨笺 v1.9.0 更新内容\n\n自动更新（Windows 桌面版）\n- 后台检测到新版本后，会自己下载 Windows ZIP，核对文件大小与 SHA-256，并解压到更新暂存目录。\n- 关闭墨笺时自动替换为新版；下次从桌面快捷方式打开就是新版，不再需要手动下载、解压、拖文件。\n- 只有完整下载并通过校验的更新才会安装；替换前自动备份旧版，替换失败会恢复旧版。\n- 更新安装后旧版文件会随旧目录一起清理，不会越积越多。\n- 更新下载和安装日志保存在配置目录的 update-install.log，便于排查。\n\n安装位置与清理\n- 电脑版安装目录迁移到 E:\\墨笺，桌面新增「墨笺」快捷方式。\n- 精简了 Chromium 多语言文件，只保留中文（简/繁）与英文界面资源；未来安装包也不再携带几十种无用语言包。\n- 清理旧版安装目录备份、旧版 ZIP/APK 和重复的发布缓存，保留最新版 Android APK 与更新清单。\n\n其他\n- 保留 v1.8.0 的 OneNote 风格简洁布局、桌面便签、界面颜色同步与 Android 网络修复。\n- Android 版本 v1.9.0（versionCode 12）。",
+  "version": "1.10.0",
+  "publishedAt": "2026-12-20T11:15:10.219Z",
+  "notes": "墨笺 v1.10.0 更新内容\n\n便签：全新 OneNote 风格画布\n- 「便签」入口移到左侧导航栏最下方，只显示一个「便签」，不再作为笔记本显示二级分区目录。\n- 中间一栏改成「便签组」列表：每个便签组是一块独立画布；顶部按钮变为「新建便签组」。\n- 右侧变成一块巨大的点阵画布，便签像便利贴一样浮在画布上。\n- 鼠标滚轮以鼠标位置为中心放大/缩小整个画布（30%～240%），顶部工具栏也可放大、缩小、适应全部便签。\n- 按住便签约 0.2 秒后可随意拖动位置；拖动空白处可平移画布。\n- 单击便签（或右键 → 编辑便签）可修改标题和内容；便签仍保存为真实 Markdown 页面并同步到手机。\n- 右键便签可选择 黄 / 粉 / 蓝 / 绿 / 紫 五种便签样式，或选择「悬浮在桌面」打开原来的桌面置顶便签小窗。\n- 每个便签组的位置、颜色、缩放和平移状态都会分别保存。\n\n其他界面\n- AI 助手按钮从功能区移到右上角搜索框旁，点击后仍弹出 全文搜索、总结、设置 API。\n- 进入便签画布时自动隐藏功能区与底部状态栏，把空间全部留给画布。\n- 桌面端和 Android 版本均为 v1.10.0；桌面版自动更新继续生效。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.9.0/InkNote-1.9.0-win-x64.zip",
-    "size": 105846160,
-    "sha256": "13414cbf9a6e69eefb3c7323173bc9a99331aff1d73f35bbdb838972e7a05c9c"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.10.0/InkNote-1.10.0-win-x64.zip",
+    "size": 105853991,
+    "sha256": "1432e0f52ea28fc2c57bed214db27d792fb88157b7e77fa7a03d69810381271f"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.9.0/InkNote-Android-1.9.0.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.10.0/InkNote-Android-1.10.0.apk",
     "size": 153421,
-    "sha256": "f9e35d439d2bf3ab7a27e5e4597ee9a64550f1cd8c3444a18b1908ca13450346"
+    "sha256": "5787a853d513a57415f252e9bd0a4f60db49bd1564e15f594ca2066f683a4c2c"
   }
 }

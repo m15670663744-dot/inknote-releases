@@ -1,15 +1,15 @@
 {
-  "version": "1.15.0",
-  "publishedAt": "2026-12-20T16:48:22.945Z",
-  "notes": "墨笺 v1.15.0 更新内容\n\n修复手机版同步时闪退\n- 大同步快照（包含 OneNote 导入图片时可达几十 MB）原本会作为一整段 JavaScript 字符串传进 WebView，容易让手机内存不足而闪退。\n- 桌面导入的 OneNote 大图片做了一次压缩优化（最长边 1600px，约 42MB → 约 8MB；当前同步快照约 57MB → 约 12MB），原始工作区已保存在墨笺的 backups 安全快照中。\n- Android 原生桥改为分块回调传输大响应（每块约 256K 字符，等到 WebView 确认后再发下一块），不再一次性拼接巨型 evaluateJavascript。\n- Android 应用启用 largeHeap，降低加载含图片工作区时被系统杀进程的概率。\n- 新的手机 APK 才能获得分块传输与 largeHeap 修复，请安装 v1.15.0。\n\n新增坚果云同步\n- 桌面版和手机版云同步的 WebDAV 区域新增「WebDAV 服务商」：坚果云（官方 WebDAV）、夸克网盘（quarkdrive-webdav 网关）、其他 WebDAV。\n- 选择坚果云会自动填入官方地址 `https://dav.jianguoyun.com/dav`，用户名填坚果云账号邮箱，密码填坚果云网页版「账户信息 → 安全选项 → 第三方应用管理」生成的应用密码。\n- 保留原有的同步方式、自动同步设置与加密保存凭据；坚果云不需要本机夸克网关，手机用 5G 也能同步。\n- 重复同步时只保留一份 InkNote 同步文件夹；若云端已有同名文件夹，可把「云端文件夹」改成另一名字避免冲突。\n\n版本：桌面端与 Android 均为 v1.15.0，Android versionCode 19。",
+  "version": "1.16.0",
+  "publishedAt": "2026-12-20T23:09:07.836Z",
+  "notes": "墨笺 v1.16.0 更新内容\n\n手机版界面精简与主题选择\n- 顶部栏移除「已同步」状态、下载更新按钮和被划掉的分区栏；顶部只保留左上主菜单、墨笺品牌和右上角搜索按钮。\n- 点击右上角搜索图标后显示搜索框，输入即可搜索全部笔记标题、正文、标签和所在位置；返回按钮或系统返回键关闭搜索。\n- 「新建」从列表顶部移到底部右侧悬浮显示（带当前位置安全区适配），列表底部增加留白，不遮挡最后一张卡片。\n- 左上角主菜单 →「笔记本」直接进入主界面的「笔记本列表」标签，不再弹出旧版「笔记本与分区」底部面板。\n- 左上角主菜单 →「设置」集中放置「云同步」「检查更新」和外观模式。\n- 新增外观选择：「跟随墨笺」「浅色」「深色」。跟随墨笺沿用桌面同步配色；选择深色会立即切换为暗色并同步更新 Android 状态栏和底部手势栏颜色，选择结果保存在手机本地。\n- 修复搜索图标与搜索输入框重名导致部分 WebView 搜索框无法获得焦点的问题。\n\n版本：桌面端与 Android 均为 v1.16.0，Android versionCode 20。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.15.0/InkNote-1.15.0-win-x64.zip",
-    "size": 105883802,
-    "sha256": "d8601cce562edda4e3387f0815b5252693bb994cde02e17445ff47cd7d91bbe6"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.0/InkNote-1.16.0-win-x64.zip",
+    "size": 105884318,
+    "sha256": "6bfddba3434a5b93845daf0dd38e674ef97b007caa51152b6c202234ae2b277d"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.15.0/InkNote-Android-1.15.0.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.16.0/InkNote-Android-1.16.0.apk",
     "size": 165709,
-    "sha256": "bf8eafc6c997cde34f5f36e6a5d8e164279b3901a68eed17ac26cab30f4bfd30"
+    "sha256": "af305c2fa80d8862a671d06ae1bed4f9175b668c6a80a104707dc5754c2e1b7d"
   }
 }

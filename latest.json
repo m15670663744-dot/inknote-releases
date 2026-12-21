@@ -1,15 +1,15 @@
 {
-  "version": "1.26.6",
-  "publishedAt": "2026-12-21T13:14:03.958Z",
-  "notes": "墨笺 v1.26.6 更新内容（Android 重要修复）\r\n\r\n修复「私有文件落盘校验失败：私有文件路径无效」\r\n- 原因：手机版把笔记保存到应用私有目录时，原生路径校验仍只接受 ASCII 字母数字，而新的云端文件夹协议会把中文笔记/笔记本/分区名与标题写进 notes/ 相对路径。PDF 标题包含中文、括号、逗号、空格时必然被旧校验拒绝，导致自动同步保存失败并弹出粉色错误提示。\r\n- 修复：Android 私有文件校验改为按路径段验证，允许 Unicode 中文、字母、数字、空格、圆括号、逗号、连字符、单个点等合法文件名；仍拒绝 ..、空路径段、绝对路径、控制字符和 \\ / : * ? \" < > | 等危险字符，并继续用 canonical path 校验禁止越出私有根目录。\r\n- 兼容电脑同步过来的「怎样画水彩画(潘思同编著)(z-library.sk, 1lib.sk, z-lib.sk)-xxxx.md」这类中文与标点文件名；notes/ 下嵌套的 notebooks/... 相对目录可正常校验、保存和上传。\r\n- 更新 APK 后再次点同步即可继续保存与上传；已有云端文件、本地笔记和 PDF 导入内容不受影响。\r\n- 手机界面、PDF 阅读器、电脑版均无其他改动。\r\n\r\n版本：桌面端与 Android 均为 v1.26.6，Android versionCode 48。",
+  "version": "1.27.0",
+  "publishedAt": "2026-12-21T13:27:42.462Z",
+  "notes": "墨笺 v1.27.0 更新内容（手机版 + 电脑版）\r\n\r\n记住每篇 PDF 的上次阅读位置\r\n- 手机端与电脑端都会为每篇 PDF 笔记单独保存阅读位置：当前页、在该页内的纵向偏移比例、缩放比例。\r\n- 退出 PDF 阅读（返回列表、关闭阅读器、切换页面、关闭应用）后再打开同一篇 PDF，会自动滚回上次看到的具体位置，而不是回到第一页顶部。\r\n- 位置数据保存在本机持久化存储中，按页面 ID 区分，不写入笔记正文，也不影响云同步或 Markdown 内容；应用重启后仍然有效。\r\n- 手机端：退出时、滚动停止约 220ms 后、页面隐藏时保存；重新进入时等待页面图片解码与布局完成后恢复页面与页内位置，放大阅读时的缩放也会恢复。\r\n- 电脑端：滚动停止约 220ms 后、关闭阅读器/切换页面/关闭窗口时保存；重新打开以及应用窗口重新加载后都能恢复上次页码与页内位置。\r\n- 电脑端顺手修复了 PDF 阅读器关闭按钮：现在点击左上返回会退出 PDF 阅读并回到笔记编辑；再次点击该 PDF 笔记会重新进入阅读并恢复上次位置。\r\n\r\n验证\r\n- 手机 E2E：三页 PDF 滚动到第 2 页内 30% 位置 → 返回页面列表 → 重新打开，页码为 2 / 3，scrollTop 与退出前一致（误差≤4px）。\r\n- 电脑端真实三页 PDF：滚动到第 2 页内 25% → 关闭阅读器 → 重新打开，页码 2 / 3 且 scrollTop 完全一致；随后模拟应用重载，页码和页内相对位置也恢复。\r\n\r\n版本：桌面端与 Android 均为 v1.27.0，Android versionCode 49。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.6/InkNote-1.26.6-win-x64.zip",
-    "size": 106325926,
-    "sha256": "d81f66e5203c5f3c39ad5716d7b5a0f5ab79e3cbb3837cf7c3ca76a1b716c349"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.27.0/InkNote-1.27.0-win-x64.zip",
+    "size": 106327472,
+    "sha256": "93ebdbbe0d4c7de8cbce6aea6c5d237d8bf21cf79a319c28a006ad5a32b5cd76"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.6/InkNote-Android-1.26.6.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.27.0/InkNote-Android-1.27.0.apk",
     "size": 174228,
-    "sha256": "722a10de24b151f04e9f1a7442470d472f52db9253e6ed706fe54a7502d47762"
+    "sha256": "b72daa3d90197edcd94e9c0b3f4f8da77721fc5261274f3b5b7396d76fff3836"
   }
 }

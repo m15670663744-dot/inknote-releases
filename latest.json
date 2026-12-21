@@ -1,15 +1,15 @@
 {
-  "version": "1.26.5",
-  "publishedAt": "2026-12-21T13:08:17.421Z",
-  "notes": "墨笺 v1.26.5 更新内容（电脑版）\r\n\r\n侧栏范围入口改为竖排\r\n- 「所有笔记 / 收藏夹 / 最近编辑」由横向三列改为左侧竖排，每项独占一行，作为笔记本列表上方的一级入口。\r\n- 恢复每项对应图标（图层 / 星标 / 时钟），文字字号 12px、字重 500，与下方笔记本名称字号一致；数量显示在每行右侧，便于扫读。\r\n- 每行高度 30px、圆角 8px、左对齐；当前选中项仍使用柔和强调色背景。\r\n- 背景继续保持透明灰色；回收站仍位于「历史记录」功能区。\r\n\r\n版本：桌面端与 Android 均为 v1.26.5，Android versionCode 47。",
+  "version": "1.26.6",
+  "publishedAt": "2026-12-21T13:14:03.958Z",
+  "notes": "墨笺 v1.26.6 更新内容（Android 重要修复）\r\n\r\n修复「私有文件落盘校验失败：私有文件路径无效」\r\n- 原因：手机版把笔记保存到应用私有目录时，原生路径校验仍只接受 ASCII 字母数字，而新的云端文件夹协议会把中文笔记/笔记本/分区名与标题写进 notes/ 相对路径。PDF 标题包含中文、括号、逗号、空格时必然被旧校验拒绝，导致自动同步保存失败并弹出粉色错误提示。\r\n- 修复：Android 私有文件校验改为按路径段验证，允许 Unicode 中文、字母、数字、空格、圆括号、逗号、连字符、单个点等合法文件名；仍拒绝 ..、空路径段、绝对路径、控制字符和 \\ / : * ? \" < > | 等危险字符，并继续用 canonical path 校验禁止越出私有根目录。\r\n- 兼容电脑同步过来的「怎样画水彩画(潘思同编著)(z-library.sk, 1lib.sk, z-lib.sk)-xxxx.md」这类中文与标点文件名；notes/ 下嵌套的 notebooks/... 相对目录可正常校验、保存和上传。\r\n- 更新 APK 后再次点同步即可继续保存与上传；已有云端文件、本地笔记和 PDF 导入内容不受影响。\r\n- 手机界面、PDF 阅读器、电脑版均无其他改动。\r\n\r\n版本：桌面端与 Android 均为 v1.26.6，Android versionCode 48。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.5/InkNote-1.26.5-win-x64.zip",
-    "size": 106325343,
-    "sha256": "3490b6eb9088a3de03bbccb746de327a0a55edc6566af61f33b8ed422edf6b15"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.6/InkNote-1.26.6-win-x64.zip",
+    "size": 106325926,
+    "sha256": "d81f66e5203c5f3c39ad5716d7b5a0f5ab79e3cbb3837cf7c3ca76a1b716c349"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.5/InkNote-Android-1.26.5.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.6/InkNote-Android-1.26.6.apk",
     "size": 174228,
-    "sha256": "8cb3b9e30ebccd45c793d37640db34a8e25aaff1e33cbec06e9c4b7cd57c8125"
+    "sha256": "722a10de24b151f04e9f1a7442470d472f52db9253e6ed706fe54a7502d47762"
   }
 }

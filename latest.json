@@ -1,15 +1,15 @@
 {
-  "version": "1.23.2",
-  "publishedAt": "2026-12-21T12:26:28.386Z",
-  "notes": "墨笺 v1.23.2 更新内容（仅手机版）\r\n\r\n顶部标签左右对齐\r\n- 保持 v1.23.1 已确认合适的标签高度（按钮 30px，整体约 38px）与圆角。\r\n- 将标签条由居中 280px 改为与笔记卡片同宽：左右外边距 13px，左右边缘分别与下方卡片严格对齐。",
+  "version": "1.24.0",
+  "publishedAt": "2026-12-21T12:32:12.898Z",
+  "notes": "墨笺 v1.24.0 更新内容（仅手机版）\r\n\r\n设置页间距统一\r\n- 云同步、AI 修改助手、导入 PDF、检查更新分别放入独立的设置分组，所有相邻间距统一为 14px，不再出现部分粘在一起、部分间距较大的情况。\r\n- 外观区与下面设置组也保持一致的 14px 分组间距。\r\n\r\n手机版新增导入 PDF\r\n- 「设置 → 导入 PDF」选择本地 PDF 文件。\r\n- Android 原生使用 PdfRenderer 将 PDF 每页渲染为清晰图片（页面宽度 1000px、JPEG 质量 80），自动新建一篇以 PDF 文件名命名的笔记，正文依次包含各页图片。\r\n- 新笔记默认保存到「快速笔记」分区，自动标记为已修改并触发现有同步流程。\r\n- 单次最多导入 100 页，PDF 文件上限 60 MB；导入需要新版 Android 版，纯浏览器 PWA 会提示使用 Android 版。\r\n- 导入的 PDF 页图片存放在该笔记 HTML 内（与现有图片笔记一致），可离线查看并随同步保存。临时 PDF 文件在应用缓存目录中转换后立即删除。\r\n\r\n验证\r\n- 手机端自动化测试（模拟 Android 原生 PDF 桥）：设置页四个设置行间距均为 14px；导入 test PDF 后自动创建标题「测试文档」的新笔记，正文包含渲染页图片，传给原生桥的字节为原 PDF 内容。\r\n- Android Java 端 PdfRenderer 桥编译通过；APK 打包校验通过。\r\n\r\n版本：桌面端与 Android 均为 v1.24.0，Android versionCode 38。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.2/InkNote-1.23.2-win-x64.zip",
-    "size": 105904118,
-    "sha256": "b0bae6636ded265a21d2ffadc36277d4c47441674f283eb083a6d24949bb767c"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.24.0/InkNote-1.24.0-win-x64.zip",
+    "size": 105904775,
+    "sha256": "7f688f4093b9b2677508951e9178f4585a96954556cba8ff99d3e89b87744559"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.2/InkNote-Android-1.23.2.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.24.0/InkNote-Android-1.24.0.apk",
     "size": 170132,
-    "sha256": "f364b3de9b3c01919e13c3ef9fb068fade02f0fb0e3ab7b9b857c88f5a5c5ea7"
+    "sha256": "d0f599005d9c5c1632d4fdafd29b13001068acecc4b347cdcd1784a274a89de4"
   }
 }

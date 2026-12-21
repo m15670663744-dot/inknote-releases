@@ -1,15 +1,15 @@
 {
-  "version": "1.22.1",
-  "publishedAt": "2026-12-21T11:37:53.367Z",
-  "notes": "墨笺 v1.22.1 更新内容\r\n\r\n手机应用图标更换\r\n- 参考提供的蓝色笔记本 + 书签图标，重绘为白底黑色线性图标：白色底、黑色圆角笔记本外框、黑色书签与内页装饰。\r\n- 同步更新 PWA 的 icon-192 / icon-512 / maskable-512、apple-touch-icon、favicon，以及 Android 的 mipmap launcher PNG 和 adaptive icon foreground vector（背景保持白色）。\r\n- 仅更换手机应用图标；手机界面、电脑界面和同步功能未改动。\r\n\r\n版本：桌面端与 Android 均为 v1.22.1，Android versionCode 33。",
+  "version": "1.22.2",
+  "publishedAt": "2026-12-21T11:59:39.164Z",
+  "notes": "墨笺 v1.22.2 更新内容（手机版）\r\n\r\n还原旧界面\r\n- 撤回 v1.21.0 的 HyperOS 柔光玻璃样式：移除渐变背景、漂移色块、玻璃模糊、玻璃边框阴影与相关悬停效果，手机界面恢复到原来的浅色 / 深色卡片外观。\r\n- 系统状态栏 / 导航栏颜色恢复跟随原来的界面配色。\r\n\r\n图标按原图案重绘\r\n- 使用原来的笔记本 + 书签轮廓重新绘制：白色底、黑色图案。\r\n- 外框和书签线条比最早版本更细；中间书签图案略收窄、略缩短，整体更轻。\r\n- 书签内保留浅灰填充，其余为白底黑线。\r\n- 更新 PWA 192/512/maskable 图标、apple-touch-icon、favicon，以及 Android mipmap launcher 与 adaptive foreground。\r\n\r\n版本：桌面端与 Android 均为 v1.22.2，Android versionCode 34。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.1/InkNote-1.22.1-win-x64.zip",
-    "size": 105902657,
-    "sha256": "4ba5d3ebc11fa3f611520a738705c82fee4c4c336e527afacf91f663e40a3929"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.2/InkNote-1.22.2-win-x64.zip",
+    "size": 105903001,
+    "sha256": "8e1cbc532798bd2b2778f908e157d72841e41f749ce1ef7e759f3ccebf043113"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.1/InkNote-Android-1.22.1.apk",
-    "size": 161931,
-    "sha256": "5fe197f5df04e45a77c1ca0b99f39d3f2ef7b920d1cbee25207da4c8b2f19a8b"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.2/InkNote-Android-1.22.2.apk",
+    "size": 153739,
+    "sha256": "8828d31998c1221114edb033528f509a486a1aeca842a041fc6cf194bcc0240e"
   }
 }

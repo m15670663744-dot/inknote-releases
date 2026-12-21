@@ -1,15 +1,15 @@
 {
-  "version": "1.26.1",
-  "publishedAt": "2026-12-21T12:58:32.028Z",
-  "notes": "墨笺 v1.26.1 更新内容（电脑版）\r\n\r\n侧栏范围导航调整\r\n- 回收站入口从侧栏移到「历史记录」功能区，按钮显示当前回收站数量；回收站页面、恢复、彻底删除和清空功能不变。\r\n- 侧栏只保留「所有笔记 / 收藏夹 / 最近编辑」三个按钮，按这个顺序单行并列显示，不再两行排列。\r\n- 三个按钮在窄侧栏内紧凑显示文字和数量，隐藏小图标。\r\n- 范围导航条背景由白色改为透明，显示与下方笔记本区域一致的灰色背景；深色模式同样跟随侧栏背景。\r\n- 手机端、PDF 阅读器及电脑版其他功能未改动。\r\n\r\n版本：桌面端与 Android 均为 v1.26.1，Android versionCode 43。",
+  "version": "1.26.2",
+  "publishedAt": "2026-12-21T13:01:15.772Z",
+  "notes": "墨笺 v1.26.2 更新内容（电脑版）\r\n\r\n电脑版图标重绘\r\n- 电脑版图标改为圆角方形：白色圆角底、四角透明，不再显示生硬的白色正方形外框。\r\n- 中间黑色铅笔 + 下划线图案由占图标高度约 34% 放大到约 53%（视觉高度约放大 1.5 倍），桌面快捷方式 32px 小图标也更容易辨认。\r\n- 同步更新 assets/icon.png、assets/icon.ico 多尺寸帧、墨笺.exe 内嵌图标、桌面快捷方式与窗口内 Logo。\r\n- 桌面快捷方式改用新的独立图标文件名「墨笺-icon.ico」，避免 Windows 继续读取旧图标缓存。\r\n- 手机端图标保持不变。\r\n\r\n版本：桌面端与 Android 均为 v1.26.2，Android versionCode 44。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.1/InkNote-1.26.1-win-x64.zip",
-    "size": 106275437,
-    "sha256": "bf2382a08a076bfe416fb0d1b60b206a290793717c82c64789714aa0701d2b40"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.2/InkNote-1.26.2-win-x64.zip",
+    "size": 106324800,
+    "sha256": "4d1bfe9ced5aea85458992d1d0a9986d915ec709620b3748e37635071408af37"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.1/InkNote-Android-1.26.1.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.2/InkNote-Android-1.26.2.apk",
     "size": 174228,
-    "sha256": "489a5571f5088014289e05f35ab3ed93d15bde715f54f4c3f9b362c982c51660"
+    "sha256": "df9f05c512f2e5806088f80c243ec729960d0b7cbd938062420dc74a47c0f679"
   }
 }

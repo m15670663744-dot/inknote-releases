@@ -1,15 +1,15 @@
 {
-  "version": "1.24.0",
-  "publishedAt": "2026-12-21T12:32:12.898Z",
-  "notes": "墨笺 v1.24.0 更新内容（仅手机版）\r\n\r\n设置页间距统一\r\n- 云同步、AI 修改助手、导入 PDF、检查更新分别放入独立的设置分组，所有相邻间距统一为 14px，不再出现部分粘在一起、部分间距较大的情况。\r\n- 外观区与下面设置组也保持一致的 14px 分组间距。\r\n\r\n手机版新增导入 PDF\r\n- 「设置 → 导入 PDF」选择本地 PDF 文件。\r\n- Android 原生使用 PdfRenderer 将 PDF 每页渲染为清晰图片（页面宽度 1000px、JPEG 质量 80），自动新建一篇以 PDF 文件名命名的笔记，正文依次包含各页图片。\r\n- 新笔记默认保存到「快速笔记」分区，自动标记为已修改并触发现有同步流程。\r\n- 单次最多导入 100 页，PDF 文件上限 60 MB；导入需要新版 Android 版，纯浏览器 PWA 会提示使用 Android 版。\r\n- 导入的 PDF 页图片存放在该笔记 HTML 内（与现有图片笔记一致），可离线查看并随同步保存。临时 PDF 文件在应用缓存目录中转换后立即删除。\r\n\r\n验证\r\n- 手机端自动化测试（模拟 Android 原生 PDF 桥）：设置页四个设置行间距均为 14px；导入 test PDF 后自动创建标题「测试文档」的新笔记，正文包含渲染页图片，传给原生桥的字节为原 PDF 内容。\r\n- Android Java 端 PdfRenderer 桥编译通过；APK 打包校验通过。\r\n\r\n版本：桌面端与 Android 均为 v1.24.0，Android versionCode 38。",
+  "version": "1.24.1",
+  "publishedAt": "2026-12-21T12:35:09.680Z",
+  "notes": "墨笺 v1.24.1 更新内容\r\n\r\n电脑版图标更新\r\n- 电脑版可执行文件、桌面/任务栏/窗口图标更换为与手机版一致的白底黑色铅笔 + 下划线 Logo；图案约占图标三分之一。\r\n- 更新 assets/icon.ico（含 16–256px 多尺寸）与 assets/icon.png；Windows 资源打包图标已重新生成。\r\n- 手机端 Android 图标同步重新打包（内容与 v1.24.0 一致）；手机界面无新变化。\r\n\r\n版本：桌面端与 Android 均为 v1.24.1，Android versionCode 39。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.24.0/InkNote-1.24.0-win-x64.zip",
-    "size": 105904775,
-    "sha256": "7f688f4093b9b2677508951e9178f4585a96954556cba8ff99d3e89b87744559"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.24.1/InkNote-1.24.1-win-x64.zip",
+    "size": 105842826,
+    "sha256": "099e7e6bf66cec42881c3ed758c80c5da093e5462baf7cbd00abd4a1aa8b519e"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.24.0/InkNote-Android-1.24.0.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.24.1/InkNote-Android-1.24.1.apk",
     "size": 170132,
-    "sha256": "d0f599005d9c5c1632d4fdafd29b13001068acecc4b347cdcd1784a274a89de4"
+    "sha256": "71f610477518db60a469bc72f47ec614b87493030430fa90c9afa25c05c5234d"
   }
 }

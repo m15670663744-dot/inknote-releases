@@ -1,15 +1,15 @@
 {
-  "version": "1.20.0",
-  "publishedAt": "2026-12-21T11:09:23.939Z",
-  "notes": "墨笺 v1.20.0 更新内容\n\n手机私有目录先落盘，再上传原始 Markdown 与图片\n- Android 新增应用私有存储桥：所有文件只写入 `Context.getFilesDir()/app-private/` 下：\n  - `app-private/notes/*.md`\n  - `app-private/assets/*.png|jpg|webp|gif`\n  - `app-private/.nomedia`\n  不写入 Downloads、Documents、Pictures、DCIM，不调用 MediaStore，不触发媒体扫描。\n- 每次生成/修改笔记时，先把 Markdown 与全部图片副本完整写入私有目录，使用临时文件 + fsync + rename，并由 Java 端核对落盘字节数；只有全部校验成功后才开始网络上传。\n- 上传失败时私有目录中的 Markdown 与图片原样保留，不删除、不改名；下次同步可继续使用。\n- Android 原生上传桥直接读取私有文件并以原始字节发起 PUT，不再经过 JSON 封装；`.md` 文件名保持为私有目录中的同名文件，Content-Type 明确为 `text/markdown; charset=utf-8`。\n- 图片附件也先保存到 `app-private/assets/`，以真实图片字节和真实 Content-Type（`image/png` / `image/jpeg` / `image/webp` / `image/gif`）上传，文件名及扩展名与私有目录一致；不再把图片内容转成 JSON 字段。\n- 每次上传前校验 URL、文件名、扩展名和 Content-Type，禁止 `application/json`；并输出 `[InkNote upload]` 日志。\n\n电脑端同步更新\n- 电脑端修改笔记时除了上传该篇 Markdown，也会仅上传新增/变化的图片原始文件到 WebDAV，图片使用真实 Content-Type，并在 v2 小清单中登记 `assets` 哈希/文件名/类型；未变化的图片不重复上传。\n- Markdown 仍使用原文件名与原 `.md` 扩展名 PUT，Content-Type 为 `text/markdown; charset=utf-8`；清单以外的笔记数据绝不使用 application/json。\n- 旧版仅内联图片的 Markdown 仍可正常解析；v2 同步继续按篇增量，不恢复整包 JSON 快照。\n\n验证\n- 手机端自动化（模拟 Android 私有目录桥）：修改带图片的一篇笔记，先产生 `save:assets/...png` 与 `save:notes/...md`，之后才有上传；私有 Markdown 字节与云端 Markdown 完全一致，私有 PNG 与云端 PNG 字节完全一致，`.nomedia` 已创建；上传的 `.md` Content-Type 是 `text/markdown; charset=utf-8`，PNG 是 `image/png`，没有 `application/json`。\n- Android 原生代码编译通过（APK 包含私有存储与二进制上传桥）；Java 端对临时文件、fsync、落盘大小校验、私有路径越界拦截、只允许 notes/assets 目录。\n- 电脑端已用实际 WebDAV 增量同步验证单篇 Markdown 上传与 assets 记录；本地无 Android 真机/模拟器可用，因此真机私有目录与相册不可见性未能在本机执行，只完成了原生代码构建和模拟桥验证。\n\n版本：桌面端与 Android 均为 v1.20.0，Android versionCode 29；Edge 剪藏仍为 v1.2.0。",
+  "version": "1.20.1",
+  "publishedAt": "2026-12-21T11:20:15.616Z",
+  "notes": "墨笺 v1.20.0 更新内容\r\n\r\n修复切换到新/空坚果云账号时无法同步\r\n- 旧逻辑在云端没有旧版 inknote-current.json 时会报「云端还没有可迁移的旧基线，无法创建增量清单」。\r\n- 现在空账号/新文件夹会直接建立空白 v2 清单并执行首次全量上传（这是首次上传，之后仍然只传修改的笔记）；如果云端有旧快照则继续无损迁移。\r\n- 切换 WebDAV 账号后自动清除旧账号的 v2 本地基线，避免错误跳过。\r\n- 电脑端 v1.20.1 已修复；Android v1.20.1 同步代码包含 v1.20.0 的手机私有目录、原始 Markdown/图片 Content-Type 上传修复。\r\n\r\n版本：桌面端与 Android 均为 v1.20.1，Android versionCode 30。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.20.0/InkNote-1.20.0-win-x64.zip",
-    "size": 105898421,
-    "sha256": "22e0cdd637ff426b8447d9ea901c36abfac3a2d4ef6b4be58150190591ab196c"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.20.1/InkNote-1.20.1-win-x64.zip",
+    "size": 105899310,
+    "sha256": "a04322b0803c5d8227530902be3bc51b3019e90be45cdf7aa4b4749d43a608f8"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.20.0/InkNote-Android-1.20.0.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.20.1/InkNote-Android-1.20.1.apk",
     "size": 219275,
-    "sha256": "28086667bee012c59667a6b10c486e6d1d9efc9e0d0970270620ac540b7bb315"
+    "sha256": "c697635c5b54baf07dc2ef11aed5510ae267880e827532abe0d923ad4cf1e3ce"
   }
 }

@@ -1,15 +1,15 @@
 {
-  "version": "1.24.1",
-  "publishedAt": "2026-12-21T12:35:09.680Z",
-  "notes": "墨笺 v1.24.1 更新内容\r\n\r\n电脑版图标更新\r\n- 电脑版可执行文件、桌面/任务栏/窗口图标更换为与手机版一致的白底黑色铅笔 + 下划线 Logo；图案约占图标三分之一。\r\n- 更新 assets/icon.ico（含 16–256px 多尺寸）与 assets/icon.png；Windows 资源打包图标已重新生成。\r\n- 手机端 Android 图标同步重新打包（内容与 v1.24.0 一致）；手机界面无新变化。\r\n\r\n版本：桌面端与 Android 均为 v1.24.1，Android versionCode 39。",
+  "version": "1.25.0",
+  "publishedAt": "2026-12-21T12:47:40.180Z",
+  "notes": "墨笺 v1.25.0 更新内容（电脑版重点更新）\r\n\r\n图标与品牌\r\n- 电脑窗口左上角、关于/加载画面的紫色旧标志换成与手机版一致的黑色铅笔 + 下划线 Logo。\r\n- 电脑版安装包附带独立「墨笺.ico」，桌面快捷方式改为显式引用该新图标，避免 Windows 继续显示旧图标缓存；可执行文件图标仍为新版铅笔。\r\n- 若任务栏固定按钮仍显示系统缓存图标，请取消固定后重新固定一次。\r\n\r\nAI 助手直接打开\r\n- 点击标题栏「AI 助手」不再弹出「全文搜索 / 总结 / 设置 API」下拉菜单，而是直接打开/收起右侧 AI 助手面板。API 设置入口保持在面板右上角齿轮。\r\n\r\n顶部范围导航移动\r\n- 「所有笔记 / 最近编辑 / 收藏夹 / 回收站」移到左侧「笔记本」上方，并采用两列紧凑布局。\r\n- 暂时移除「标签」入口与数据文件夹快捷按钮，标签数据保留不删除；数据文件夹入口保留在设置中。\r\n- 标题栏的「已保存到本地」提示移除，本地保存路径、打开文件夹、更改位置均集中在「设置与备份 → 本地存储」。\r\n\r\nOneNote 风格功能区扩展\r\n- 新增「绘图」选项卡：手写画板（支持鼠标 / 触控板 / 触控笔、黑蓝红绿橙紫六色、细中粗三档笔触、清空、插入为笔记图片），以及横向分隔线、清除格式、背景卡片。\r\n- 新增「历史记录」选项卡：撤销、重做、最近的编辑、笔记本回收站、打开本地版本 / 快照文件夹、导出完整备份。\r\n- 新增「审阅」选项卡：本页字数 / 段落 / 图片统计、阅读视图（专注模式）、导出 PDF、导出 HTML、打印页面。\r\n- 新增「帮助」选项卡：键盘快捷键、使用指南、设置与备份、检查更新。\r\n- 「插入」新增页面模板与勾选符号 ✓；原有表格、图片、链接、待办、提示框、引用、代码块、分割线、日期时间保留。\r\n\r\n验证\r\n- 焦点式桌面冒烟测试通过：品牌标记为新 PNG；范围导航位于导航栏且仅 4 项；AI 点击直接显示面板且无下拉；8 个功能区标签可见；手写画板绘制后以图片插入编辑器（图片数 0→1）。\r\n\r\n版本：桌面端与 Android 均为 v1.25.0，Android versionCode 40；手机界面与功能相对 v1.24.1 无变化。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.24.1/InkNote-1.24.1-win-x64.zip",
-    "size": 105842826,
-    "sha256": "099e7e6bf66cec42881c3ed758c80c5da093e5462baf7cbd00abd4a1aa8b519e"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.25.0/InkNote-1.25.0-win-x64.zip",
+    "size": 105854894,
+    "sha256": "1af187aa05e164e58fead98bbcab0e1272585b8dae8f1e8f9ded1fdf43e7e79b"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.24.1/InkNote-Android-1.24.1.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.25.0/InkNote-Android-1.25.0.apk",
     "size": 170132,
-    "sha256": "71f610477518db60a469bc72f47ec614b87493030430fa90c9afa25c05c5234d"
+    "sha256": "924b0c27c618f7fb244ac1847fda7da91a8310022feb943b981c647c00e7c990"
   }
 }

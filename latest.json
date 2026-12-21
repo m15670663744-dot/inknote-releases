@@ -1,15 +1,15 @@
 {
-  "version": "1.30.2",
-  "publishedAt": "2026-12-21T15:21:51.454Z",
-  "notes": "墨笺 v1.30.2 更新内容（Android 小组件同步修复）\r\n\r\n修复：桌面小组件新建的待办没有及时同步到电脑\r\n- 原因一：小组件先把待办保存在 Android 原生队列；只有打开墨笺或回到墨笺前台时，手机页面才把它写入「便签」笔记本并发起同步。此前点小组件「＋ 添加」保存后不会打开墨笺，若墨笺在后台/未运行，可能一直停留在原生队列。\r\n- 原因二：导入后的同步仅走 scheduleAutoSync()，如果手机同步模式是“仅手动”或“按间隔”，不会立即上传；因此待办只在手机本地，电脑看不到。\r\n- 修复：\r\n  - 在小组件弹窗点「添加」后，自动将墨笺切到前台；App 启动/恢复时读取原生队列，生成默认便签页面。\r\n  - 小组件导入的待办视为明确用户操作：只要已配置云同步、在线且没有未解决冲突，700ms 后立即调用一次同步上传（不再受手动/间隔模式限制），并正常保存 baseRevision/dirty 等状态。\r\n  - 若正在同步或弹窗打开，会稍后自动重试发起，不会丢掉本次待办。\r\n  - 如果旧版本已在小组件里添加过待办：更新后打开一次墨笺，原生队列中的旧待办也会自动导入默认便签并上传，不会重复创建。\r\n- 电脑端仍需保持联网并开启云同步；若电脑端为手动同步模式，请点一次“立即同步”或“云同步”拉取手机上传的最新版本。\r\n\r\n版本：桌面端与 Android 均为 v1.30.2，Android versionCode 57。",
+  "version": "1.30.3",
+  "publishedAt": "2026-12-21T15:31:16.509Z",
+  "notes": "墨笺 v1.30.3 更新内容\r\n\r\n小组件支持调节大小：4×4 / 4×2 / 2×2\r\n- AppWidget 默认 4×4；resizeMode=horizontal|vertical，minWidth/minHeight/minResize 均降到110dp，可横向或纵向拉小到 4×2 / 2×2，也可再拉回 4×4。\r\n- 新增 onAppWidgetOptionsChanged：每次调整大小立即重绘，不再只显示固定4行。\r\n- 高度自适应：≥220dp 显示最多4条；≥165dp 显示3条；≥125dp 显示2条；更矮（2×2、4×2）显示最新1条并隐藏底部提示，避免文字被裁切。\r\n- 所有尺寸继续跟随系统深浅色、24dp圆角、添加待办与完成勾选；超过可显示条数时在较高尺寸下显示“还有 N 项”。\r\n\r\n修复：手机在默认便签组，电脑却显示新的小组件便签组\r\n- 原因：手机端导入小组件待办时把页面加入默认「便签组 1」，并同时写入 stickyGroups / stickyLayout 记录；电脑端云同步拉取时只接收了笔记本内容和 uiColor，丢弃了远端 stickyGroups/stickyLayout。电脑端渲染便签画布时发现新页面没有布局记录，就自动新建了一个组。\r\n- 修复：电脑端三种拉取路径（云同步服务、WebDAV v2 文件清单、旧 WebDAV 快照）统一合并远端的 stickyGroups、stickyLayout、stickyActiveGroupId；新页面会沿用手机端默认便签组与布局，不再自动新建组。\r\n- 手机端小组件导入也明确优先选择名为「便签组 1」的组（不存在时才用第一个组）。\r\n- 若电脑端此前已生成多余的空组：更新后重新同步一次，远端正确的布局会覆盖并自动清理孤立布局；之后小组件新建待办在手机和电脑都会显示在「便签组 1」。\r\n\r\n版本：桌面端与 Android 均为 v1.30.3，Android versionCode 58。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.2/InkNote-1.30.2-win-x64.zip",
-    "size": 106341626,
-    "sha256": "9033190d57bbf4f999c4e3863f0579a1598f53605bb8dba125e766645ad08669"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.3/InkNote-1.30.3-win-x64.zip",
+    "size": 106342670,
+    "sha256": "e1f91fa3b85c067796384aeb9291b0dff395a82046948908de04a33a21e4e024"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.2/InkNote-Android-1.30.2.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.3/InkNote-Android-1.30.3.apk",
     "size": 195189,
-    "sha256": "c9f25e7eeb99eba47be7279b01f4cf444326d43f15794fdeea6e2e4ea92da6f0"
+    "sha256": "5f817c304902e8d5d7ab5cceb2d705b280b294f65de8d6b4f89173d3fea5ac13"
   }
 }

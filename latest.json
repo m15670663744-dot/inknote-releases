@@ -1,15 +1,15 @@
 {
-  "version": "1.22.2",
-  "publishedAt": "2026-12-21T11:59:39.164Z",
-  "notes": "墨笺 v1.22.2 更新内容（手机版）\r\n\r\n还原旧界面\r\n- 撤回 v1.21.0 的 HyperOS 柔光玻璃样式：移除渐变背景、漂移色块、玻璃模糊、玻璃边框阴影与相关悬停效果，手机界面恢复到原来的浅色 / 深色卡片外观。\r\n- 系统状态栏 / 导航栏颜色恢复跟随原来的界面配色。\r\n\r\n图标按原图案重绘\r\n- 使用原来的笔记本 + 书签轮廓重新绘制：白色底、黑色图案。\r\n- 外框和书签线条比最早版本更细；中间书签图案略收窄、略缩短，整体更轻。\r\n- 书签内保留浅灰填充，其余为白底黑线。\r\n- 更新 PWA 192/512/maskable 图标、apple-touch-icon、favicon，以及 Android mipmap launcher 与 adaptive foreground。\r\n\r\n版本：桌面端与 Android 均为 v1.22.2，Android versionCode 34。",
+  "version": "1.23.0",
+  "publishedAt": "2026-12-21T12:10:01.989Z",
+  "notes": "墨笺 v1.23.0 更新内容（仅手机版）\r\n\r\n新 Logo\r\n- 按提供的黑色铅笔 + 下划线图案生成应用 Logo：白色底、黑色图案，图案居中。\r\n- 更新 PWA 192/512/maskable 图标、favicon、Apple Touch Icon，以及 Android mipmap launcher 和 adaptive icon foreground（透明前景 + 白色背景）。\r\n\r\nOneNote 风格控件\r\n- 顶部布局切换：原来的「双栏 / 单栏」文字按钮改为 OneNote 视图图标（两个上下排列的圆角矩形），仍可点击切换单/双栏并保留无障碍标签。\r\n- 顶部两个标签：「最近访问的页面 / 笔记本列表」改为中性灰分段控件；激活项为浅色胶囊、深色文字，深色模式使用深灰轨道 + 浅灰激活块，不再使用紫色渐变。\r\n- 右下角：原来的相机、语音、加号三个独立圆形按钮合并进一个 OneNote 样式的大圆角胶囊工具栏，内部无独立圆形底；顺序为相机、麦克风、加号，图标统一细线，深色模式使用深色胶囊。\r\n- 保留之前撤回磨砂玻璃后的原始卡片样式，不引入玻璃效果。\r\n\r\n版本：桌面端与 Android 均为 v1.23.0，Android versionCode 35。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.2/InkNote-1.22.2-win-x64.zip",
-    "size": 105903001,
-    "sha256": "8e1cbc532798bd2b2778f908e157d72841e41f749ce1ef7e759f3ccebf043113"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.0/InkNote-1.23.0-win-x64.zip",
+    "size": 105903496,
+    "sha256": "6a3b8a2783ce0c815cdd708a819adbe41639a91fff482521e14e33aa8bdcff19"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.2/InkNote-Android-1.22.2.apk",
-    "size": 153739,
-    "sha256": "8828d31998c1221114edb033528f509a486a1aeca842a041fc6cf194bcc0240e"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.0/InkNote-Android-1.23.0.apk",
+    "size": 215188,
+    "sha256": "81f3aa18eb7475b07a137302b1c9249488c7d06d928351a151693a79c128434e"
   }
 }

@@ -1,15 +1,15 @@
 {
-  "version": "1.26.4",
-  "publishedAt": "2026-12-21T13:05:09.046Z",
-  "notes": "墨笺 v1.26.4 更新内容（电脑版）\r\n\r\n笔记本栏和页面列表固定显示\r\n- 去掉标题栏左上角的「显示/隐藏导航栏」「显示/隐藏页面列表」两个按钮及多余分隔线。\r\n- 笔记本栏、页面列表不再折叠；即使旧配置里保存过折叠状态，启动后也会自动保持展开。\r\n- 移除视图功能区的导航栏/页面列表折叠按钮以及 Ctrl+\\ 折叠快捷键；调整栏宽的拖动分隔条仍保留。\r\n- 专注模式仍保留（作为独立阅读视图，可随时退出）。\r\n- 电脑版铅笔图标、三列范围入口、PDF 阅读器及手机端均保持不变。\r\n\r\n版本：桌面端与 Android 均为 v1.26.4，Android versionCode 46。",
+  "version": "1.26.5",
+  "publishedAt": "2026-12-21T13:08:17.421Z",
+  "notes": "墨笺 v1.26.5 更新内容（电脑版）\r\n\r\n侧栏范围入口改为竖排\r\n- 「所有笔记 / 收藏夹 / 最近编辑」由横向三列改为左侧竖排，每项独占一行，作为笔记本列表上方的一级入口。\r\n- 恢复每项对应图标（图层 / 星标 / 时钟），文字字号 12px、字重 500，与下方笔记本名称字号一致；数量显示在每行右侧，便于扫读。\r\n- 每行高度 30px、圆角 8px、左对齐；当前选中项仍使用柔和强调色背景。\r\n- 背景继续保持透明灰色；回收站仍位于「历史记录」功能区。\r\n\r\n版本：桌面端与 Android 均为 v1.26.5，Android versionCode 47。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.4/InkNote-1.26.4-win-x64.zip",
-    "size": 106325119,
-    "sha256": "59fa20854d195808d83d36d554f670c14d692b72298615790d7ca5f488314eeb"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.5/InkNote-1.26.5-win-x64.zip",
+    "size": 106325343,
+    "sha256": "3490b6eb9088a3de03bbccb746de327a0a55edc6566af61f33b8ed422edf6b15"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.4/InkNote-Android-1.26.4.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.26.5/InkNote-Android-1.26.5.apk",
     "size": 174228,
-    "sha256": "d01b82942294f8978dda19584fbf90aae87a5af6bbcec72bd661f07cd76d6fc3"
+    "sha256": "8cb3b9e30ebccd45c793d37640db34a8e25aaff1e33cbec06e9c4b7cd57c8125"
   }
 }

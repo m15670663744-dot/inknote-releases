@@ -1,15 +1,15 @@
 {
-  "version": "1.22.0",
-  "publishedAt": "2026-12-21T11:34:08.986Z",
-  "notes": "墨笺 v1.22.0 更新内容\r\n\r\n云端笔记按笔记本 / 分区归档，图片跟随笔记本\r\n- WebDAV 根目录新增 `notebooks/`，其下每个笔记本一个独立文件夹：`notebooks/<笔记本名>-<ID前8位>/`。\r\n- .md 文件再按分区放入各自文件夹：`notebooks/<笔记本>/<分区名>-<ID前8位>/<标题>-<笔记ID前8位>.md`；文件名稳定，不因内容修改而变化，重命名笔记/移动分区时自动迁移并清理旧文件。\r\n- 该笔记本的图片统一保存在笔记本文件夹下的 `_assets/`（如 `notebooks/灵感与生活-xxxx/_assets/<hash>.png`）；扩展名与真实图片类型一致。\r\n- v2 小清单中的每条笔记与图片记录保存相对路径、所属笔记本 ID / 名称 / 分区；旧版平铺在根目录的 `.md` 与图片会在首次同步自动迁移到文件夹并删除旧位置文件（需要一次重新上传，仅此一次）。\r\n- 电脑端与 Android 端同步实现保持一致；移动手机私有目录中的 `notes/` 也采用相同相对目录结构。图片仍先保存在手机 `app-private/assets/`，再上传到对应笔记本的 `_assets/`。\r\n- 旧版 JSON 快照基线保持不变，仅作为迁移来源，不会重新写入整包。",
+  "version": "1.22.1",
+  "publishedAt": "2026-12-21T11:37:53.367Z",
+  "notes": "墨笺 v1.22.1 更新内容\r\n\r\n手机应用图标更换\r\n- 参考提供的蓝色笔记本 + 书签图标，重绘为白底黑色线性图标：白色底、黑色圆角笔记本外框、黑色书签与内页装饰。\r\n- 同步更新 PWA 的 icon-192 / icon-512 / maskable-512、apple-touch-icon、favicon，以及 Android 的 mipmap launcher PNG 和 adaptive icon foreground vector（背景保持白色）。\r\n- 仅更换手机应用图标；手机界面、电脑界面和同步功能未改动。\r\n\r\n版本：桌面端与 Android 均为 v1.22.1，Android versionCode 33。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.0/InkNote-1.22.0-win-x64.zip",
-    "size": 105901988,
-    "sha256": "d6391f73c37e7aab6b7294a5acc736a9c364da3fd59fdd5779dbea534c51911b"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.1/InkNote-1.22.1-win-x64.zip",
+    "size": 105902657,
+    "sha256": "4ba5d3ebc11fa3f611520a738705c82fee4c4c336e527afacf91f663e40a3929"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.0/InkNote-Android-1.22.0.apk",
-    "size": 223371,
-    "sha256": "58c592f35502b4ef17aec55095113d845b83af88f8a1c4744ee6a3effd9bd640"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.1/InkNote-Android-1.22.1.apk",
+    "size": 161931,
+    "sha256": "5fe197f5df04e45a77c1ca0b99f39d3f2ef7b920d1cbee25207da4c8b2f19a8b"
   }
 }

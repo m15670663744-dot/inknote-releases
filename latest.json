@@ -1,15 +1,15 @@
 {
-  "version": "1.23.0",
-  "publishedAt": "2026-12-21T12:10:01.989Z",
-  "notes": "墨笺 v1.23.0 更新内容（仅手机版）\r\n\r\n新 Logo\r\n- 按提供的黑色铅笔 + 下划线图案生成应用 Logo：白色底、黑色图案，图案居中。\r\n- 更新 PWA 192/512/maskable 图标、favicon、Apple Touch Icon，以及 Android mipmap launcher 和 adaptive icon foreground（透明前景 + 白色背景）。\r\n\r\nOneNote 风格控件\r\n- 顶部布局切换：原来的「双栏 / 单栏」文字按钮改为 OneNote 视图图标（两个上下排列的圆角矩形），仍可点击切换单/双栏并保留无障碍标签。\r\n- 顶部两个标签：「最近访问的页面 / 笔记本列表」改为中性灰分段控件；激活项为浅色胶囊、深色文字，深色模式使用深灰轨道 + 浅灰激活块，不再使用紫色渐变。\r\n- 右下角：原来的相机、语音、加号三个独立圆形按钮合并进一个 OneNote 样式的大圆角胶囊工具栏，内部无独立圆形底；顺序为相机、麦克风、加号，图标统一细线，深色模式使用深色胶囊。\r\n- 保留之前撤回磨砂玻璃后的原始卡片样式，不引入玻璃效果。\r\n\r\n版本：桌面端与 Android 均为 v1.23.0，Android versionCode 35。",
+  "version": "1.23.1",
+  "publishedAt": "2026-12-21T12:17:34.399Z",
+  "notes": "墨笺 v1.23.1 更新内容（仅手机版）\r\n\r\nLogo 占比缩小\r\n- 白底铅笔 + 下划线 Logo 保留原图案；图案缩至整个方形图标的约三分之一（内容高度约 34%，宽度约 31%），四周留白更多。\r\n- 已更新 Android 启动图标、透明 adaptive foreground、PWA 192/512/maskable 与 favicon。\r\n\r\n顶部标签与右下角工具栏缩小\r\n- 「最近访问的页面 / 笔记本列表」分段控件由整宽缩小为最多 280px 的居中短条，高度降低，外圆角由 14px 降为 11px，激活胶囊圆角 8px；仍保持灰色轨道 + 浅色激活胶囊的 OneNote 样式。\r\n- 右下角工具栏改为更紧凑的圆角胶囊：整体宽度约从 142px 缩到 110px，高度约从 50px 缩到 44px；相机 / 麦克风按钮 32px、图标 19px。\r\n- 加号图标大小保持 25px 不变；整个胶囊仍使用深色模式深底、浅色图标。\r\n- 未恢复磨砂玻璃。\r\n\r\n版本：桌面端与 Android 均为 v1.23.1，Android versionCode 36。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.0/InkNote-1.23.0-win-x64.zip",
-    "size": 105903496,
-    "sha256": "6a3b8a2783ce0c815cdd708a819adbe41639a91fff482521e14e33aa8bdcff19"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.1/InkNote-1.23.1-win-x64.zip",
+    "size": 105903924,
+    "sha256": "f119e89fb6fa14bfe2205e0975feb1a51dc9a75ac02aa7ec72f8f7730b1b3262"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.0/InkNote-Android-1.23.0.apk",
-    "size": 215188,
-    "sha256": "81f3aa18eb7475b07a137302b1c9249488c7d06d928351a151693a79c128434e"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.1/InkNote-Android-1.23.1.apk",
+    "size": 170132,
+    "sha256": "37fb5730ca7fa408477a9b35d21fee1c237880dfa15aad2ffa2a8bbb86af8463"
   }
 }

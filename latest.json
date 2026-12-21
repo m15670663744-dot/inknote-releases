@@ -1,15 +1,15 @@
 {
-  "version": "1.28.1",
-  "publishedAt": "2026-12-21T13:53:58.545Z",
-  "notes": "墨笺 v1.28.1 更新内容（Android / 手机 PWA）\r\n\r\n修复深色模式打开瞬间顶部变白\r\n- 原因：旧版要等页面脚本读取 IndexedDB 工作区后才调用 applyMobileUiColor() 设置深色主题。在此之前样式表先按默认浅色变量绘制，所以深色模式启动或返回页面的一瞬间，顶部标签区域会闪一下白色。\r\n- 修复：新增 theme-boot.js，在 head 中、样式表之前同步执行，先从 localStorage 读取外观偏好与上次应用的主题色，立即设置 html 的 data-theme / data-ui-color、color-scheme 与初始背景，再加载 CSS。\r\n- 固定深色 → 第一帧就是黑灰主题；跟随系统且系统深色 → 第一帧也是深色；浅色模式与上次的白色/蓝色/紫色主题同样提前恢复，不增加闪烁。\r\n- applyMobileUiColor() 每次应用主题时同步缓存最后主题，并更新根背景；service worker 预缓存新增 theme-boot.js，离线可用。\r\n- 仅修复主题启动闪屏，不改动 PDF 批注、阅读位置、同步与其他界面。\r\n\r\n版本：桌面端与 Android 均为 v1.28.1，Android versionCode 52。",
+  "version": "1.28.2",
+  "publishedAt": "2026-12-21T14:38:03.244Z",
+  "notes": "墨笺 v1.28.2 更新内容（Android / 手机 PWA）\r\n\r\n笔记卡片支持长按操作\r\n- 在手机笔记列表（最近访问 / 笔记本列表的页面卡片）上按住约 0.52 秒，弹出与编辑页「…」相同的操作面板：加入/取消收藏、移动笔记、创建页面副本、移到回收站。\r\n- 长按期间有轻微震动反馈（设备支持时）；手指移动超过 9px 或提前抬起会取消长按，不影响上下滚动、下拉刷新、左右切换标签及正常点按打开笔记。\r\n- 长按触发后会屏蔽随后的点击事件，避免松手时误打开笔记。\r\n- 从列表直接收藏/取消收藏、创建副本、移动笔记后，当前列表会立即刷新显示最新状态；删除仍先弹确认并移到回收站。\r\n- 同时支持 Android/桌面鼠标右键点击卡片触发同一操作面板。\r\n\r\n验证：手机 E2E 模拟真实 TouchEvent 长按首张非收藏卡片，操作面板标题与四项操作正确；点击「加入收藏」后卡片立即出现星标，再次长按显示「取消收藏」，取消后星标消失。\r\n\r\n版本：桌面端与 Android 均为 v1.28.2，Android versionCode 53。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.28.1/InkNote-1.28.1-win-x64.zip",
-    "size": 106335039,
-    "sha256": "8ff2cbd94588009acb6b44ef015c151aae3d1f9419c42fe8e9264d83e5c78e79"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.28.2/InkNote-1.28.2-win-x64.zip",
+    "size": 106335518,
+    "sha256": "d2fe351eac2809c69a96a8d1a09613df587d9d4950d9d575062df6c0ea933bd5"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.28.1/InkNote-Android-1.28.1.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.28.2/InkNote-Android-1.28.2.apk",
     "size": 182490,
-    "sha256": "0a8773923cb21fb7f3390466d60e38b01cfa8eb282a998798da4a6f1f09c65ed"
+    "sha256": "13fa35cc1fab445b65829e5c5cb61aaa64982a24e1f0030671300b074fcabdf3"
   }
 }

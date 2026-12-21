@@ -1,15 +1,15 @@
 {
-  "version": "1.23.1",
-  "publishedAt": "2026-12-21T12:17:34.399Z",
-  "notes": "墨笺 v1.23.1 更新内容（仅手机版）\r\n\r\nLogo 占比缩小\r\n- 白底铅笔 + 下划线 Logo 保留原图案；图案缩至整个方形图标的约三分之一（内容高度约 34%，宽度约 31%），四周留白更多。\r\n- 已更新 Android 启动图标、透明 adaptive foreground、PWA 192/512/maskable 与 favicon。\r\n\r\n顶部标签与右下角工具栏缩小\r\n- 「最近访问的页面 / 笔记本列表」分段控件由整宽缩小为最多 280px 的居中短条，高度降低，外圆角由 14px 降为 11px，激活胶囊圆角 8px；仍保持灰色轨道 + 浅色激活胶囊的 OneNote 样式。\r\n- 右下角工具栏改为更紧凑的圆角胶囊：整体宽度约从 142px 缩到 110px，高度约从 50px 缩到 44px；相机 / 麦克风按钮 32px、图标 19px。\r\n- 加号图标大小保持 25px 不变；整个胶囊仍使用深色模式深底、浅色图标。\r\n- 未恢复磨砂玻璃。\r\n\r\n版本：桌面端与 Android 均为 v1.23.1，Android versionCode 36。",
+  "version": "1.23.2",
+  "publishedAt": "2026-12-21T12:26:28.386Z",
+  "notes": "墨笺 v1.23.2 更新内容（仅手机版）\r\n\r\n顶部标签左右对齐\r\n- 保持 v1.23.1 已确认合适的标签高度（按钮 30px，整体约 38px）与圆角。\r\n- 将标签条由居中 280px 改为与笔记卡片同宽：左右外边距 13px，左右边缘分别与下方卡片严格对齐。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.1/InkNote-1.23.1-win-x64.zip",
-    "size": 105903924,
-    "sha256": "f119e89fb6fa14bfe2205e0975feb1a51dc9a75ac02aa7ec72f8f7730b1b3262"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.2/InkNote-1.23.2-win-x64.zip",
+    "size": 105904118,
+    "sha256": "b0bae6636ded265a21d2ffadc36277d4c47441674f283eb083a6d24949bb767c"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.1/InkNote-Android-1.23.1.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.23.2/InkNote-Android-1.23.2.apk",
     "size": 170132,
-    "sha256": "37fb5730ca7fa408477a9b35d21fee1c237880dfa15aad2ffa2a8bbb86af8463"
+    "sha256": "f364b3de9b3c01919e13c3ef9fb068fade02f0fb0e3ab7b9b857c88f5a5c5ea7"
   }
 }

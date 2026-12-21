@@ -1,15 +1,15 @@
 {
-  "version": "1.30.1",
-  "publishedAt": "2026-12-21T15:17:50.237Z",
-  "notes": "墨笺 v1.30.1 更新内容（Android 小米15 HyperOS 小组件）\r\n\r\n「墨笺待办」跟随系统自动深浅色\r\n- 浅色：白色卡片、浅紫灰描边与待办行、深色文字、紫色添加按钮。\r\n- 系统深色：深灰紫色卡片（#1F1F26）、深色待办行（#2B2A34）、浅色文字、柔和亮紫强调色；无需手动设置。\r\n- 小组件布局中的颜色全部改为 Android 夜间资源（values / values-night）；卡片的动态文字与完成勾选颜色也按当前系统主题解析。\r\n- AppWidget 接收系统 CONFIGURATION_CHANGED 广播后立即重新渲染全部小组件，因此桌面在系统切换深色/浅色时自动更新。\r\n\r\n尺寸改为 4×4\r\n- appwidget-provider targetCellWidth=4、targetCellHeight=4，minWidth=250dp、minHeight=240dp。\r\n- 卡片内部重新排版以适配4格高度：内边距14dp、稍紧凑的32dp左右行高，最多显示4条待办（未完成优先），超过4条底部显示“还有 N 项”。\r\n- 保留24dp圆角、白色/深色主题卡片、点击待办切换完成状态、右上角「＋ 添加」按钮与原生弹窗保存。\r\n- 若桌面上之前添加的是4×2旧小组件：安装后请在桌面移除旧的，重新长按空白处 → 添加小部件 → 墨笺 → 墨笺待办，新的4×4小组件即可跟随系统深浅色。\r\n\r\n版本：桌面端与 Android 均为 v1.30.1，Android versionCode 56。",
+  "version": "1.30.2",
+  "publishedAt": "2026-12-21T15:21:51.454Z",
+  "notes": "墨笺 v1.30.2 更新内容（Android 小组件同步修复）\r\n\r\n修复：桌面小组件新建的待办没有及时同步到电脑\r\n- 原因一：小组件先把待办保存在 Android 原生队列；只有打开墨笺或回到墨笺前台时，手机页面才把它写入「便签」笔记本并发起同步。此前点小组件「＋ 添加」保存后不会打开墨笺，若墨笺在后台/未运行，可能一直停留在原生队列。\r\n- 原因二：导入后的同步仅走 scheduleAutoSync()，如果手机同步模式是“仅手动”或“按间隔”，不会立即上传；因此待办只在手机本地，电脑看不到。\r\n- 修复：\r\n  - 在小组件弹窗点「添加」后，自动将墨笺切到前台；App 启动/恢复时读取原生队列，生成默认便签页面。\r\n  - 小组件导入的待办视为明确用户操作：只要已配置云同步、在线且没有未解决冲突，700ms 后立即调用一次同步上传（不再受手动/间隔模式限制），并正常保存 baseRevision/dirty 等状态。\r\n  - 若正在同步或弹窗打开，会稍后自动重试发起，不会丢掉本次待办。\r\n  - 如果旧版本已在小组件里添加过待办：更新后打开一次墨笺，原生队列中的旧待办也会自动导入默认便签并上传，不会重复创建。\r\n- 电脑端仍需保持联网并开启云同步；若电脑端为手动同步模式，请点一次“立即同步”或“云同步”拉取手机上传的最新版本。\r\n\r\n版本：桌面端与 Android 均为 v1.30.2，Android versionCode 57。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.1/InkNote-1.30.1-win-x64.zip",
-    "size": 106341036,
-    "sha256": "8672c67052c44b557ec58f76dc841336b2d9ea3b5d1f1eba36a93aeaef94447b"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.2/InkNote-1.30.2-win-x64.zip",
+    "size": 106341626,
+    "sha256": "9033190d57bbf4f999c4e3863f0579a1598f53605bb8dba125e766645ad08669"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.1/InkNote-Android-1.30.1.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.2/InkNote-Android-1.30.2.apk",
     "size": 195189,
-    "sha256": "ddeb2c7f4c812035c8e98bcca9dd15bf254fb1048e123c19afbe4ead18320217"
+    "sha256": "c9f25e7eeb99eba47be7279b01f4cf444326d43f15794fdeea6e2e4ea92da6f0"
   }
 }

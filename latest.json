@@ -1,15 +1,15 @@
 {
-  "version": "1.20.1",
-  "publishedAt": "2026-12-21T11:20:15.616Z",
-  "notes": "墨笺 v1.20.0 更新内容\r\n\r\n修复切换到新/空坚果云账号时无法同步\r\n- 旧逻辑在云端没有旧版 inknote-current.json 时会报「云端还没有可迁移的旧基线，无法创建增量清单」。\r\n- 现在空账号/新文件夹会直接建立空白 v2 清单并执行首次全量上传（这是首次上传，之后仍然只传修改的笔记）；如果云端有旧快照则继续无损迁移。\r\n- 切换 WebDAV 账号后自动清除旧账号的 v2 本地基线，避免错误跳过。\r\n- 电脑端 v1.20.1 已修复；Android v1.20.1 同步代码包含 v1.20.0 的手机私有目录、原始 Markdown/图片 Content-Type 上传修复。\r\n\r\n版本：桌面端与 Android 均为 v1.20.1，Android versionCode 30。",
+  "version": "1.21.0",
+  "publishedAt": "2026-12-21T11:29:52.207Z",
+  "notes": "墨笺 v1.21.0 更新内容（仅手机版界面）\r\n\r\nHyperOS 4「柔光玻璃」风格\r\n- 手机界面背景改为靛蓝 → 紫 → 玫红的鲜艳渐变，四枚大尺寸柔光色块以 29–37 秒周期缓慢漂移；前景完全静止。\r\n- 玻璃面板显式使用 `backdrop-filter: blur(20px) saturate(180%)` 与 `-webkit-backdrop-filter` 同值；前层白色 12%（深色模式深黑 14%），后层 8%。\r\n- 白色玻璃边缘左上更亮、右下渐隐，并加入 1px 顶部镜面高光与 `0 8px 32px rgba(0, 0, 0, 0.12)` 环境阴影。\r\n- 笔记卡片圆角 22px、内边距 24px；笔记本面板圆角 24px、内边距 24px；浮层与抽屉使用更大的 26px 圆角。\r\n- 卡片悬停 / 按压：上浮 4px，模糊由 20px 加深到 22px，使用 260–320ms 的轻弹簧曲线；提供减少动效偏好降级。\r\n- 正文编辑区域保持实色纸面，不使用玻璃；小字说明在玻璃上提升为 600 字重，文字使用高对比白色层级。\r\n- 仅修改 `mobile/` 的样式与手机版 HTML/CSS/JS；桌面端界面未改风格。\r\n\r\n验证\r\n- 更新并运行手机 UI 自动化：计算样式确认 backdrop-filter 值、12% 玻璃填充、1px 边框、22px 圆角、24px 内边距、32px 阴影、20–40s blob 动画、hover/active 的 -4px 上浮与 blur(22px)。\r\n- 截屏：docs/mobile-onenote-ui.png、docs/mobile-swipe-slider.png、docs/mobile-drawer.png、docs/mobile-settings.png、docs/mobile-landscape.png。\r\n- 手机功能、手势、v2 同步测试通过；Android v1.21.0（versionCode 31）和电脑版 v1.21.0 打包发布（电脑界面不变，仅带最新手机资源）。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.20.1/InkNote-1.20.1-win-x64.zip",
-    "size": 105899310,
-    "sha256": "a04322b0803c5d8227530902be3bc51b3019e90be45cdf7aa4b4749d43a608f8"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.21.0/InkNote-1.21.0-win-x64.zip",
+    "size": 105900298,
+    "sha256": "d201a9e9d2313c087580a42be653fcd2ee55be13b6e636ecaa5cae72f470a8e1"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.20.1/InkNote-Android-1.20.1.apk",
-    "size": 219275,
-    "sha256": "c697635c5b54baf07dc2ef11aed5510ae267880e827532abe0d923ad4cf1e3ce"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.21.0/InkNote-Android-1.21.0.apk",
+    "size": 223371,
+    "sha256": "3d63c247c3200d2c64e0b53a4c85ef38443211a34926c570b2abaf56bee00fe2"
   }
 }

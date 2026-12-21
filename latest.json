@@ -1,15 +1,15 @@
 {
-  "version": "1.29.0",
-  "publishedAt": "2026-12-21T14:41:33.985Z",
-  "notes": "墨笺 v1.29.0 更新内容（电脑版重点更新）\r\n\r\nAI 可读取整个笔记库并自动归类\r\n- AI 助手新增「读取全部笔记 · AI 自动归类」按钮；无需打开某篇页面，也可使用（配置好 API 后可用）。\r\n- 会把所有未删除（不含便签）的笔记标题、标签、当前笔记本/分区、正文摘要一起发给已配置的 AI 接口。按笔记数量动态分配正文摘要长度（每篇约 180–900 字，整体控制在约 6.4 万字符内），并在界面提示“正在读取全部 N 篇笔记并分析归类…”。\r\n- 要求 AI 只返回 JSON：{\"moves\":[{\"pageId\":\"…\",\"sectionId\":\"…\",\"reason\":\"…\"}]}，只能引用现有页面与分区 ID。\r\n- 校验 AI 返回的页面 ID、目标分区存在且非便签、同一页面不重复移动；自动把明显放错分类的笔记移到现有笔记本的匹配分区（例如关于宋代的笔记归入历史类笔记本中合适的朝代分区）。\r\n- 完成后在 AI 面板列出自动移动的笔记、目标「笔记本 / 分区」及理由；无合适调整则不移动。\r\n- 自动移动会正常更新笔记本/分区时间、保存、同步；可在 AI 面板看到结果摘要。\r\n\r\n长按页面卡片拖动到左侧分区\r\n- 在电脑版中间页面列表的笔记卡片上按住鼠标约 0.32 秒，出现跟随鼠标的笔记浮动标签；继续拖到左侧笔记本下的目标分区，目标行会高亮，松开即移动。\r\n- 也可拖到笔记本标题行，默认移动到该笔记本的第一个分区；拖回同一分区不会改动。\r\n- 长按后若未移动直接松开不会误打开笔记；普通点击打开、滚动和其他操作不受影响。\r\n- 移动完成后源分区与目标分区计数、页面列表、侧栏都会立即刷新并保存同步。\r\n\r\n验证：桌面自动化测试长按拖动「周末的小计划」从「灵感与生活 / 快速笔记」到「工作项目」，源计数 3→2、目标 2→3，并检测到拖动浮层与目标高亮；模拟 AI 接口确认请求包含全部 8 篇笔记的标题与正文摘要，AI 返回移动计划后「本周待办」自动归入工作项目，目标计数 3→4，AI 面板显示移动结果。\r\n\r\n版本：桌面端与 Android 均为 v1.29.0，Android versionCode 54。",
+  "version": "1.30.0",
+  "publishedAt": "2026-12-21T15:09:37.083Z",
+  "notes": "墨笺 v1.30.0 更新内容（Android / 小米15 HyperOS 桌面小组件）\r\n\r\n「墨笺待办」桌面小组件\r\n- 新增 Android AppWidget：在 HyperOS 桌面长按空白处 → 添加小部件 → 找到墨笺 → 添加「墨笺待办」，建议放在 4×2 位置。\r\n- 白色卡片、圆角 24dp、浅紫灰细描边、16dp 内边距、紫色胶囊「＋ 添加」按钮与小圆角待办行，按 HyperOS 圆角卡片风格设计；targetCellWidth=4 / targetCellHeight=2，可横向/纵向调整大小。\r\n- 显示最多 3 条待办；未完成在前，已完成显示 ✓ 和灰色文字。点一行即可切换完成状态；超过 3 条会在底部显示“还有 N 项”。\r\n- 点「＋ 添加」打开原生小弹窗，输入待办后保存；点标题可在墨笺打开默认便签查看。\r\n\r\n待办保存到默认「便签」笔记本\r\n- 小组件使用原生队列立即保存待办（id、文字、完成状态、创建/更新时间）。\r\n- 手机版启动、回到前台或重新获得焦点时自动读取小组件队列，并写入默认「便签」笔记本（不存在则自动创建，首个默认分组；必要时连默认分组也创建）。\r\n- 每条待办生成为一张便签页面：id 与小组件条目一致，标题为待办文字前 80 字，正文为应用标准待办列表 `<ul class=\"todo-list\"><li data-checked=\"…\">…</li></ul>`，标签为 便签 + 待办，并分配默认便签布局（黄色/蓝色便签）。\r\n- 已存在的便签按 id 更新标题/正文/勾选状态，不会重复创建；在小组件勾选完成后，手机便签内的 data-checked 状态也会更新。修改会标记待同步并触发正常的云同步。\r\n- 新增 JS NativeBridge：getWidgetTodos() 返回当前小组件待办 JSON；未连接 Android 桥时安全跳过。\r\n\r\n验证\r\n- Android 资源、Java 类（InkNoteTodoWidget / InkNoteWidgetStore / InkNoteWidgetAddActivity）、生成 R.java 与 DEX 全量编译成功；APK 含 widget_inknote_todo 布局、圆角背景、AppWidget provider、添加弹窗 Activity、自定义广播。\r\n- 手机 E2E 模拟原生小组件队列：启动/聚焦后自动在「便签」笔记本生成待办页，html data-checked=false、标签含待办；再次返回 done=true 后该便签的 data-checked 自动更新为 true。\r\n- 说明：当前环境没有 Android 模拟器/真机，无法实际在小米15桌面上验证 HyperOS 启动器的圆角裁切与小部件渲染；资源与打包已通过编译检查，建议在手机上添加后确认实际尺寸与圆角效果。\r\n\r\n版本：桌面端与 Android 均为 v1.30.0，Android versionCode 55。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.29.0/InkNote-1.29.0-win-x64.zip",
-    "size": 106339648,
-    "sha256": "f1edb7a266d6621dba57cb2421d01501597e3113375eb79258ab0076b42521ff"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.0/InkNote-1.30.0-win-x64.zip",
+    "size": 106340549,
+    "sha256": "1641d253ebe9c13e2871f6923fe1e3c60b9655171f616e37eba7971c9c37ae9e"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.29.0/InkNote-Android-1.29.0.apk",
-    "size": 182490,
-    "sha256": "b642cd39fc5b62e96446752881d87d5f2dae37448d3db627159806b27f49bf69"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.0/InkNote-Android-1.30.0.apk",
+    "size": 195189,
+    "sha256": "44f17483ece221dc7e15edbdbfe69a0bf486c37b026f25eb8dde6cf1920a5de8"
   }
 }

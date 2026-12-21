@@ -1,15 +1,15 @@
 {
-  "version": "1.21.0",
-  "publishedAt": "2026-12-21T11:29:52.207Z",
-  "notes": "墨笺 v1.21.0 更新内容（仅手机版界面）\r\n\r\nHyperOS 4「柔光玻璃」风格\r\n- 手机界面背景改为靛蓝 → 紫 → 玫红的鲜艳渐变，四枚大尺寸柔光色块以 29–37 秒周期缓慢漂移；前景完全静止。\r\n- 玻璃面板显式使用 `backdrop-filter: blur(20px) saturate(180%)` 与 `-webkit-backdrop-filter` 同值；前层白色 12%（深色模式深黑 14%），后层 8%。\r\n- 白色玻璃边缘左上更亮、右下渐隐，并加入 1px 顶部镜面高光与 `0 8px 32px rgba(0, 0, 0, 0.12)` 环境阴影。\r\n- 笔记卡片圆角 22px、内边距 24px；笔记本面板圆角 24px、内边距 24px；浮层与抽屉使用更大的 26px 圆角。\r\n- 卡片悬停 / 按压：上浮 4px，模糊由 20px 加深到 22px，使用 260–320ms 的轻弹簧曲线；提供减少动效偏好降级。\r\n- 正文编辑区域保持实色纸面，不使用玻璃；小字说明在玻璃上提升为 600 字重，文字使用高对比白色层级。\r\n- 仅修改 `mobile/` 的样式与手机版 HTML/CSS/JS；桌面端界面未改风格。\r\n\r\n验证\r\n- 更新并运行手机 UI 自动化：计算样式确认 backdrop-filter 值、12% 玻璃填充、1px 边框、22px 圆角、24px 内边距、32px 阴影、20–40s blob 动画、hover/active 的 -4px 上浮与 blur(22px)。\r\n- 截屏：docs/mobile-onenote-ui.png、docs/mobile-swipe-slider.png、docs/mobile-drawer.png、docs/mobile-settings.png、docs/mobile-landscape.png。\r\n- 手机功能、手势、v2 同步测试通过；Android v1.21.0（versionCode 31）和电脑版 v1.21.0 打包发布（电脑界面不变，仅带最新手机资源）。",
+  "version": "1.22.0",
+  "publishedAt": "2026-12-21T11:34:08.986Z",
+  "notes": "墨笺 v1.22.0 更新内容\r\n\r\n云端笔记按笔记本 / 分区归档，图片跟随笔记本\r\n- WebDAV 根目录新增 `notebooks/`，其下每个笔记本一个独立文件夹：`notebooks/<笔记本名>-<ID前8位>/`。\r\n- .md 文件再按分区放入各自文件夹：`notebooks/<笔记本>/<分区名>-<ID前8位>/<标题>-<笔记ID前8位>.md`；文件名稳定，不因内容修改而变化，重命名笔记/移动分区时自动迁移并清理旧文件。\r\n- 该笔记本的图片统一保存在笔记本文件夹下的 `_assets/`（如 `notebooks/灵感与生活-xxxx/_assets/<hash>.png`）；扩展名与真实图片类型一致。\r\n- v2 小清单中的每条笔记与图片记录保存相对路径、所属笔记本 ID / 名称 / 分区；旧版平铺在根目录的 `.md` 与图片会在首次同步自动迁移到文件夹并删除旧位置文件（需要一次重新上传，仅此一次）。\r\n- 电脑端与 Android 端同步实现保持一致；移动手机私有目录中的 `notes/` 也采用相同相对目录结构。图片仍先保存在手机 `app-private/assets/`，再上传到对应笔记本的 `_assets/`。\r\n- 旧版 JSON 快照基线保持不变，仅作为迁移来源，不会重新写入整包。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.21.0/InkNote-1.21.0-win-x64.zip",
-    "size": 105900298,
-    "sha256": "d201a9e9d2313c087580a42be653fcd2ee55be13b6e636ecaa5cae72f470a8e1"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.0/InkNote-1.22.0-win-x64.zip",
+    "size": 105901988,
+    "sha256": "d6391f73c37e7aab6b7294a5acc736a9c364da3fd59fdd5779dbea534c51911b"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.21.0/InkNote-Android-1.21.0.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.22.0/InkNote-Android-1.22.0.apk",
     "size": 223371,
-    "sha256": "3d63c247c3200d2c64e0b53a4c85ef38443211a34926c570b2abaf56bee00fe2"
+    "sha256": "58c592f35502b4ef17aec55095113d845b83af88f8a1c4744ee6a3effd9bd640"
   }
 }

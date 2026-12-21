@@ -1,15 +1,15 @@
 {
-  "version": "1.28.0",
-  "publishedAt": "2026-12-21T13:49:51.808Z",
-  "notes": "墨笺 v1.28.0 更新内容（手机版 + 电脑版）\r\n\r\nPDF 阅读器内部不再一片黑\r\n- PDF 阅读界面改为跟随应用主题：浅色模式使用浅灰阅读底板、白色工具栏与浅灰缩略图栏；深色模式才使用深灰。\r\n- 页间留白、缩略图栏、工具栏、状态文字都适配主题，页面图片仍保持白纸背景。\r\n\r\n给 PDF 图片加批注（两端都支持）\r\n- 浏览：默认工具，只滚动阅读，不会误画。\r\n- 画笔：在页面上按住拖动自由书写笔画；新增直线工具，可直接拖出线段。\r\n- 高亮：按住拖动矩形区域，半透明色块覆盖文字或图片，不遮挡内容。\r\n- 颜色：琥珀黄、红、蓝、绿、紫、粉六种颜色可选，适用于画笔/直线/高亮/文字批注及箭头。\r\n- 文字：点击页面任意位置输入批注文字，文字以彩色边框小卡片显示在对应位置。\r\n- 文字 → 箭头：添加文字后，再点击高亮或重点位置生成指向箭头；箭头颜色与文字批注一致。也支持在文字弹窗中手动勾选/取消箭头。\r\n- 撤销标注、清空本页；笔迹、直线、高亮、文字、箭头均按页面位置比例保存，缩放后位置不变。\r\n- 电脑端用鼠标/触控笔，手机端用单指触控；手机端批注工具条可横向滑动，状态栏会提示当前工具或下一步指向操作。\r\n\r\n批注保存与同步\r\n- 批注存入页面元数据 pdfAnnotations，随笔记正文一起保存；电脑端 Markdown front matter 与手机端 Markdown 互认，可双向同步并在重新打开/应用重启后恢复。\r\n- 两端 PDF 阅读位置记忆保持有效；批注修改不会重置阅读位置。\r\n\r\n验证\r\n- 电脑真实三页 PDF：画笔（红）、高亮（绿）、文字 + 箭头（蓝）绘制成功，关闭重开并重载后批注文字与箭头仍在，阅读位置恢复。\r\n- 手机 E2E：画笔、高亮、文字→箭头绘制成功，批注写入 IndexedDB 的页面 pdfAnnotations；重新进入 PDF 保持上次滚动位置。\r\n- 移动 WebDAV v2 增量同步 E2E 通过。\r\n\r\n版本：桌面端与 Android 均为 v1.28.0，Android versionCode 51。",
+  "version": "1.28.1",
+  "publishedAt": "2026-12-21T13:53:58.545Z",
+  "notes": "墨笺 v1.28.1 更新内容（Android / 手机 PWA）\r\n\r\n修复深色模式打开瞬间顶部变白\r\n- 原因：旧版要等页面脚本读取 IndexedDB 工作区后才调用 applyMobileUiColor() 设置深色主题。在此之前样式表先按默认浅色变量绘制，所以深色模式启动或返回页面的一瞬间，顶部标签区域会闪一下白色。\r\n- 修复：新增 theme-boot.js，在 head 中、样式表之前同步执行，先从 localStorage 读取外观偏好与上次应用的主题色，立即设置 html 的 data-theme / data-ui-color、color-scheme 与初始背景，再加载 CSS。\r\n- 固定深色 → 第一帧就是黑灰主题；跟随系统且系统深色 → 第一帧也是深色；浅色模式与上次的白色/蓝色/紫色主题同样提前恢复，不增加闪烁。\r\n- applyMobileUiColor() 每次应用主题时同步缓存最后主题，并更新根背景；service worker 预缓存新增 theme-boot.js，离线可用。\r\n- 仅修复主题启动闪屏，不改动 PDF 批注、阅读位置、同步与其他界面。\r\n\r\n版本：桌面端与 Android 均为 v1.28.1，Android versionCode 52。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.28.0/InkNote-1.28.0-win-x64.zip",
-    "size": 106334555,
-    "sha256": "92d9df998777e081ca58cab850b53449feba66ac2bf77410913d1c0af4667eb0"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.28.1/InkNote-1.28.1-win-x64.zip",
+    "size": 106335039,
+    "sha256": "8ff2cbd94588009acb6b44ef015c151aae3d1f9419c42fe8e9264d83e5c78e79"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.28.0/InkNote-Android-1.28.0.apk",
-    "size": 182420,
-    "sha256": "4c6db45950ba2e18f1e7f1965a5ecb8f3d72ed33ddda8d7f514819571958bef2"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.28.1/InkNote-Android-1.28.1.apk",
+    "size": 182490,
+    "sha256": "0a8773923cb21fb7f3390466d60e38b01cfa8eb282a998798da4a6f1f09c65ed"
   }
 }

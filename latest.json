@@ -1,15 +1,15 @@
 {
-  "version": "1.30.3",
-  "publishedAt": "2026-12-21T15:31:16.509Z",
-  "notes": "墨笺 v1.30.3 更新内容\r\n\r\n小组件支持调节大小：4×4 / 4×2 / 2×2\r\n- AppWidget 默认 4×4；resizeMode=horizontal|vertical，minWidth/minHeight/minResize 均降到110dp，可横向或纵向拉小到 4×2 / 2×2，也可再拉回 4×4。\r\n- 新增 onAppWidgetOptionsChanged：每次调整大小立即重绘，不再只显示固定4行。\r\n- 高度自适应：≥220dp 显示最多4条；≥165dp 显示3条；≥125dp 显示2条；更矮（2×2、4×2）显示最新1条并隐藏底部提示，避免文字被裁切。\r\n- 所有尺寸继续跟随系统深浅色、24dp圆角、添加待办与完成勾选；超过可显示条数时在较高尺寸下显示“还有 N 项”。\r\n\r\n修复：手机在默认便签组，电脑却显示新的小组件便签组\r\n- 原因：手机端导入小组件待办时把页面加入默认「便签组 1」，并同时写入 stickyGroups / stickyLayout 记录；电脑端云同步拉取时只接收了笔记本内容和 uiColor，丢弃了远端 stickyGroups/stickyLayout。电脑端渲染便签画布时发现新页面没有布局记录，就自动新建了一个组。\r\n- 修复：电脑端三种拉取路径（云同步服务、WebDAV v2 文件清单、旧 WebDAV 快照）统一合并远端的 stickyGroups、stickyLayout、stickyActiveGroupId；新页面会沿用手机端默认便签组与布局，不再自动新建组。\r\n- 手机端小组件导入也明确优先选择名为「便签组 1」的组（不存在时才用第一个组）。\r\n- 若电脑端此前已生成多余的空组：更新后重新同步一次，远端正确的布局会覆盖并自动清理孤立布局；之后小组件新建待办在手机和电脑都会显示在「便签组 1」。\r\n\r\n版本：桌面端与 Android 均为 v1.30.3，Android versionCode 58。",
+  "version": "1.31.0",
+  "publishedAt": "2026-12-22T04:47:37.025Z",
+  "notes": "墨笺 v1.31.0 更新内容（仅移动端首页 UI / 布局）\r\n\r\n整体风格\r\n- 手机版首页改为 OneNote 移动端式干净扁平浅色风格：纯白顶栏、极浅灰页面背景（#F5F5F7）、纯白卡片、紫色单一强调色。\r\n- 首页不再使用任何磨砂、模糊、渐变、透明玻璃或花哨光影；卡片无阴影，仅1px极浅边框；底部操作栏仅保留极轻阴影。\r\n- 新增全局 home tokens（颜色、间距、圆角、高度、字号、描边、图标尺寸），顶栏、分段栏、卡片、底部操作栏统一引用，不再各自硬编码。\r\n- 未修改同步、上传、文件格式、存储数据结构；AI、PDF、批注、小组件逻辑均保持原样。\r\n\r\n顶部工具栏\r\n- 高度统一为56px（含安全区），左右安全边距16px，纯白背景，底部1px极浅分隔线，无阴影。\r\n- 左侧圆形浅灰底菜单按钮；右侧依次为「筛选/排序」「视图切换」「搜索」三个图标，右对齐垂直居中。\r\n- 四个图标统一24×24、线宽1.9、圆头圆角、同一深灰色；右侧三个图标中心等距；新增筛选/排序图标。\r\n- 筛选/排序按钮现可点击切换「最近编辑 ↔ 标题」排序并立即刷新列表（仅前端显示顺序，不改数据）。\r\n\r\n分段切换栏\r\n- 外层高44px、完整9999px大胶囊圆角、4px内边距、浅灰背景、overflow:hidden；左右边缘与卡片边距一致（16px）。\r\n- 选中滑块高36px、完整9999px圆角、紫色实心（#6C4BE8）、白色文字；未选中为透明底+深灰文字。\r\n- 两项等宽、14.5px、字重600、居中；移除了原先的小圆角覆盖（11px/8px），JS 滑块步长改为实测两个按钮间距，保证胶囊准确对齐。\r\n\r\n笔记卡片\r\n- 两列网格，列间距12px、页面左右边距16px。\r\n- 纯白卡片、16px圆角、16px内边距、统一最小高度168px、1px极浅边框、无阴影。\r\n- 完全移除卡片左侧彩色竖条（::before content/display 强制 none）。\r\n- 标题16px/700深色；正文预览14px灰色、最多4行省略；时间/元信息12px浅灰；空内容居中显示「没有预览」。\r\n- 单栏和搜索结果也使用相同的干净卡片样式。\r\n\r\n右下角悬浮操作栏\r\n- 改为一个整体纯白胶囊容器：高度56px、圆角28px、左右内边距16px、距右边与底部各16px、极轻阴影。\r\n- 内部顺序为相机、麦克风、加号；三个图标统一24×24、线宽1.9、垂直居中，图标视觉间距22px。\r\n- 相机/麦克风深灰色，加号紫色强调；去掉原先独立圆形按钮背景与大小差异。\r\n\r\n验证（真实浏览器计算样式）\r\n- 顶栏高度56px、白底、无阴影、底边1px；四个图标均24×24、stroke 1.9px、颜色相同、垂直中心一致，右侧三个等距。\r\n- 分段栏高44px、外层与滑块圆角均为9999px、overflow hidden、padding4px；滑块高36px、紫色、选中文字白色、字号14.5px/字重600。\r\n- 卡片为两列（左边缘16px）、纯白、16px圆角/内边距、无阴影、::before display none；标题16px/700、正文14px/4行、元信息12px。\r\n- 底部胶囊高56px、圆角28px、纯白、有轻微阴影、距离右/下16px、左右内边距16px；三图标24×24/线宽1.9、垂直居中，相机与麦克风同色、加号不同色，视觉间距22px。\r\n- 手机既有交互 E2E 全部通过（滑动切换标签、长按、收藏、拖拽/PDF/批注/小组件等）；深色主题使用对应 flat 深色 tokens。\r\n\r\n版本：桌面端与 Android 均为 v1.31.0，Android versionCode 59。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.3/InkNote-1.30.3-win-x64.zip",
-    "size": 106342670,
-    "sha256": "e1f91fa3b85c067796384aeb9291b0dff395a82046948908de04a33a21e4e024"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.31.0/InkNote-1.31.0-win-x64.zip",
+    "size": 106344204,
+    "sha256": "4ae4065465b7c61563ee1aaa24c9550ee71c5ae719f9f0e5cf897fe83f93b8cc"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.30.3/InkNote-Android-1.30.3.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.31.0/InkNote-Android-1.31.0.apk",
     "size": 195189,
-    "sha256": "5f817c304902e8d5d7ab5cceb2d705b280b294f65de8d6b4f89173d3fea5ac13"
+    "sha256": "d8688265b8fecfc2bcb0786efd47667e82803840416c381a89df759c7dc3fcf0"
   }
 }

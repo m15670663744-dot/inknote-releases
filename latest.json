@@ -1,15 +1,15 @@
 {
-  "version": "1.32.1",
-  "publishedAt": "2026-12-22T05:24:36.768Z",
-  "notes": "墨笺 v1.32.1 更新内容（仅右下角悬浮操作栏）\r\n\r\n紧凑胶囊尺寸\r\n- 整体高度由56px降到48px，border-radius改为9999px（完整半圆两端），不再是大白胶囊。\r\n- 水平内边距14px、图标视觉间距16px、距屏幕右边和底部各14px；全程使用 --home-fab-* 全局 tokens。\r\n- 轻微阴影仅保留极淡的紫色投影，不使用磨砂/模糊/玻璃。\r\n\r\n四个等大图标：相机、识图/漏斗、麦克风、紫色加号\r\n- 新增漏斗/扫描轮廓 SVG 图标，放在相机与麦克风之间；相机、扫描、麦克风均为深灰描边，最后加号为紫色。\r\n- 四个图标统一22×22px、线宽1.8、圆角端点、垂直居中，等距16px。\r\n- 新增扫描按钮可打开图片选择器，将选中的图片复用现有相机图片流程插入当前/新笔记；原相机、麦克风、加号行为保持不变。\r\n\r\n下半侧浅紫渐变\r\n- 胶囊背景改为自身上下方向的浅色渐变：顶部纯白 → 中部近白淡紫 → 底部浅紫 #E5D9FF；边缘使用极淡紫色描边 #D9CCF8。\r\n- 深色主题有对应的深紫渐变 tokens，保持跟随主题。\r\n\r\n未改动顶部工具栏、分段栏、卡片、同步、文件格式或其他功能。实际浏览器计算样式已验证：高度48px、圆角9999px、背景为 linear-gradient(...包含rgb(229,217,255)...)、距右/下14px、内边距14px、四图标顺序/尺寸22px/线宽1.8/颜色与间距均符合要求；E2E通过。\r\n\r\n版本：桌面端与 Android 均为 v1.32.1，Android versionCode 61。",
+  "version": "1.32.2",
+  "publishedAt": "2026-12-22T05:29:51.471Z",
+  "notes": "墨笺 v1.32.2 更新内容（仅右下角悬浮胶囊外观微调）\r\n\r\n- 按反馈改为「一圈带颜色、里面没有颜色」：去掉胶囊内部浅紫渐变，内部恢复纯白实底。\r\n- 胶囊整圈（上、下、左、右）统一为 2px 淡紫描边 #BEAAF3，形成完整可见的紫色圆环；仍为完整 9999px 胶囊圆角。\r\n- 保留紧凑尺寸：高度48px、水平内边距14px、四图标22px/线宽1.8/间距16px、距屏幕右/下各14px，及相机/识图漏斗/麦克风/紫色加号排列。\r\n- 极轻紫色阴影保留；无磨砂、模糊或玻璃。深色主题为深色底 + 淡紫圆环。\r\n- 其他顶部栏、分段栏、卡片、功能与同步均未修改。\r\n\r\n版本：桌面端与 Android 均为 v1.32.2，Android versionCode 62。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.1/InkNote-1.32.1-win-x64.zip",
-    "size": 106346417,
-    "sha256": "482826ffa90f24ee5f70ad7e369769e6fa1fd069d129bc364a355356c0132fa3"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.2/InkNote-1.32.2-win-x64.zip",
+    "size": 106346753,
+    "sha256": "dffda7c29e797ad62157735174e714877c2d117f93dbc9d862e5c176fddecf12"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.1/InkNote-Android-1.32.1.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.2/InkNote-Android-1.32.2.apk",
     "size": 186586,
-    "sha256": "55e704d55e2af68410b2b722fd7ee8b439ef670667a3372bfa89e9843c4cb920"
+    "sha256": "1525cfd53c38da6249a7e3415a6c3b643fb87aa9c22b1f9466bbd9935af340af"
   }
 }

@@ -1,15 +1,15 @@
 {
-  "version": "1.32.3",
-  "publishedAt": "2026-12-22T05:32:44.715Z",
-  "notes": "墨笺 v1.32.3 更新内容（仅右下角悬浮胶囊描边）\r\n\r\n- 描边颜色只保留下半侧：胶囊上半圈与内部为纯白、无紫色，紫色描边只沿下半圆弧（从左右两侧中点经过底部相连），与反馈图片一致。\r\n- 实现方式：透明边框 + 双层背景（padding-box 纯白实底、border-box 上50%白色/下50%淡紫 #BEAAF3），不使用模糊、磨砂或内部渐变填充。\r\n- 胶囊内部仍为无颜色纯白；尺寸48px、9999px完整圆角、四图标与间距、位置和交互均不变；其他界面未动。\r\n- 实际计算样式验证：两条背景层分别裁剪到 padding-box 与 border-box，第二层在49.5%之后为 rgb(190,170,243)，border-color透明，内部第一层为纯白，E2E通过。\r\n\r\n版本：桌面端与 Android 均为 v1.32.3，Android versionCode 63。",
+  "version": "1.33.0",
+  "publishedAt": "2026-12-22T11:46:43.902Z",
+  "notes": "墨笺 v1.33.0 更新内容\r\n\r\n右下角悬浮胶囊改回纯白\r\n- 去掉淡紫描边和下半圈颜色；胶囊内部和边缘都是纯白无彩色，保留48px高度、9999px圆角、四图标布局、位置与轻微阴影。\r\n\r\n顶部筛选/排序改为底部弹窗\r\n- 点击顶部排序图标后，底部弹出排序面板，选项：按时间、按最近修改、按名称、顺序、倒序。\r\n- 按时间：按最近浏览/编辑时间（含跨设备阅读记录）；按最近修改：按页面 updatedAt；按名称：按标题中文排序。顺序为升序，倒序为降序；默认按时间+倒序。\r\n- 选择立即生效，面板保持到选择顺序或关闭/点击遮罩/Esc；只改变前端显示顺序，不改笔记数据。\r\n\r\n底部第二个图标改为「手写笔记」（替代原识图/漏斗）\r\n- 点击创建一张新的手写笔记（加入当前笔记本分区），并打开全屏手写画布。\r\n- 手机端提供画笔、荧光笔、橡皮擦、撤销、清空、6种颜色；图标式深色胶囊工具条，触屏/触控笔书写，手指可正常绘制。\r\n- 手写内容保存为标准化矢量笔画（tool/color/width/归一化points，version 1），不是图片；每一笔落笔完成自动保存并触发同步。\r\n- 手写笔记是普通页面，带 handwriting 字段与「手写笔记」标签；列表卡片显示标题/笔画数摘要；重新打开该页面自动进入手写画布。\r\n- 桌面端也新增：绘图功能区「手写笔记」按钮可新建手写笔记；打开手写卡片自动打开桌面手写弹窗。弹窗工具条同样为画笔/荧光笔/橡皮擦/撤销/清空/6色。\r\n- 桌面普通编辑区打开手写页面时显示矢量渲染的预览图和「继续手写」按钮，而非可编辑文字。\r\n- 手写字段 handwriting 已加入桌面 Markdown 读写/存档、主进程 WebDAV 页面转换、移动端 Markdown 读写和移动端工作区归一化；随现有云同步/WebDAV/夸克网关双向同步，桌面和手机互通。PDF 画线/高亮/文字批注的 pdfAnnotations 同步保持原样。\r\n\r\nPDF 批注工具栏文字改图标（手机 + 电脑）\r\n- 原「浏览/画笔/直线/高亮/文字/文字→箭头/撤销/清空本页」文字按钮统一改为图标按钮（眼睛/笔/直线/荧光笔/T/文字箭头/撤销/垃圾桶），保留 aria-label、title 与悬停提示。\r\n- 手机和桌面弹窗均使用紧凑图标按钮尺寸；原有 PDF 批注数据格式与功能不变。\r\n\r\n验证\r\n- 手机 E2E：排序弹窗 5 项、按名称升序重排、四图标纯白胶囊、手写画布用指针写一笔并检查 strokes/points 保存、关闭后卡片存在且再次打开显示 1 笔；PDF 批注操作继续通过；移动端 Markdown handwriting 序列化往返一致。\r\n- 桌面 E2E：绘图区打开手写笔记、鼠标绘制并写入 Markdown、20+归一化点保存、关闭后显示预览图、继续手写可重开、App 重载后仍保留；桌面刷新与 PDF 查看器 E2E 继续通过；核心 store/markdown 往返校验通过。\r\n\r\n版本：桌面端与 Android 均为 v1.33.0，Android versionCode 64。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.3/InkNote-1.32.3-win-x64.zip",
-    "size": 106347200,
-    "sha256": "1f4ecdaa81ab470011d6a495c5672107731c01860b62f4f4f261279890ab7643"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.33.0/InkNote-1.33.0-win-x64.zip",
+    "size": 106351975,
+    "sha256": "e1bc3b4546fa1d6f0670d034fdf29e1ef778e3a347dc9c3c9a34e9590b733222"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.3/InkNote-Android-1.32.3.apk",
-    "size": 186586,
-    "sha256": "ff8ba8fd7ee79af522c12073341797413617fa7023cf1d9235f1c15b630366fe"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.33.0/InkNote-Android-1.33.0.apk",
+    "size": 190682,
+    "sha256": "501bd2b888004486a61cab120857c2e2651ba89231c681bc394c214f915bc5a1"
   }
 }

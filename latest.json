@@ -1,15 +1,15 @@
 {
-  "version": "1.32.0",
-  "publishedAt": "2026-12-22T05:12:27.331Z",
-  "notes": "墨笺 v1.32.0 更新内容\r\n\r\n彻底删除手机端桌面小组件「墨笺待办」\r\n- 删除 AppWidget Provider、待办原生存储队列、添加待办弹窗 Activity、全部小组件布局/圆角背景/配色资源/字符串/元数据与 Manifest 声明。\r\n- 删除 Android JS Bridge getWidgetTodos，以及手机端启动/回到前台自动读取小组件队列并导入便签的全部代码；功能不再出现在 APK 中（已自动测试 APK 不含 widget 资源）。\r\n- 更新安装后系统会移除旧组件；如果桌面还留有旧组件占位，长按移除即可。\r\n\r\n电脑与手机同步浏览记录（最近访问）\r\n- 新增共享浏览记录 settings.recentViews（pageId → 最近打开或编辑时间，最多保留300条），沿用原有工作区 settings 同步，不更改笔记文件格式。\r\n- 电脑与手机在打开页面时都会记录浏览时间；编辑正文、保存 PDF 画笔/直线、高亮、文字批注等编辑操作也会更新该时间。\r\n- 手机首页「最近访问的页面」与电脑「最近访问」视图按共享的浏览/编辑时间排序；电脑原「最近编辑」视图改名「最近访问」，加载/保存同时兼容原有 updatedAt。\r\n- 桌面/手机同步拉取时合并浏览记录（同一页面取较新时间），不会因某台设备较早的记录覆盖较新的记录。\r\n- 桌面 contentFingerprint 现在包含共享的 recentViews（以及便签布局/主题色等共享设置），仅浏览产生的时间变化也会被识别为需要上传，不再出现“看过但同步不触发”的情况。\r\n- 手机打开页面后会立即保存浏览记录并进入正常自动同步调度；若手机同步模式为手动，点一次同步即可上传历史。\r\n- PDF 页面、PDF 画笔/高亮/文字批注和普通文字编辑沿用已有 Markdown/settings 同步字段；已做验证：highlight / stroke / text 三类 pdfAnnotations 的 Markdown 序列化→解析完全一致，recentViews 可持久化并会改变桌面内容指纹。\r\n\r\n版本：桌面端与 Android 均为 v1.32.0，Android versionCode 60。",
+  "version": "1.32.1",
+  "publishedAt": "2026-12-22T05:24:36.768Z",
+  "notes": "墨笺 v1.32.1 更新内容（仅右下角悬浮操作栏）\r\n\r\n紧凑胶囊尺寸\r\n- 整体高度由56px降到48px，border-radius改为9999px（完整半圆两端），不再是大白胶囊。\r\n- 水平内边距14px、图标视觉间距16px、距屏幕右边和底部各14px；全程使用 --home-fab-* 全局 tokens。\r\n- 轻微阴影仅保留极淡的紫色投影，不使用磨砂/模糊/玻璃。\r\n\r\n四个等大图标：相机、识图/漏斗、麦克风、紫色加号\r\n- 新增漏斗/扫描轮廓 SVG 图标，放在相机与麦克风之间；相机、扫描、麦克风均为深灰描边，最后加号为紫色。\r\n- 四个图标统一22×22px、线宽1.8、圆角端点、垂直居中，等距16px。\r\n- 新增扫描按钮可打开图片选择器，将选中的图片复用现有相机图片流程插入当前/新笔记；原相机、麦克风、加号行为保持不变。\r\n\r\n下半侧浅紫渐变\r\n- 胶囊背景改为自身上下方向的浅色渐变：顶部纯白 → 中部近白淡紫 → 底部浅紫 #E5D9FF；边缘使用极淡紫色描边 #D9CCF8。\r\n- 深色主题有对应的深紫渐变 tokens，保持跟随主题。\r\n\r\n未改动顶部工具栏、分段栏、卡片、同步、文件格式或其他功能。实际浏览器计算样式已验证：高度48px、圆角9999px、背景为 linear-gradient(...包含rgb(229,217,255)...)、距右/下14px、内边距14px、四图标顺序/尺寸22px/线宽1.8/颜色与间距均符合要求；E2E通过。\r\n\r\n版本：桌面端与 Android 均为 v1.32.1，Android versionCode 61。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.0/InkNote-1.32.0-win-x64.zip",
-    "size": 106345788,
-    "sha256": "b344d34de4b04c9073c8b3605ec3b6199968c78c54787a952cef7254617c29c8"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.1/InkNote-1.32.1-win-x64.zip",
+    "size": 106346417,
+    "sha256": "482826ffa90f24ee5f70ad7e369769e6fa1fd069d129bc364a355356c0132fa3"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.0/InkNote-Android-1.32.0.apk",
-    "size": 182490,
-    "sha256": "888d086e8ebfd47a4cd2d6dde3c7973caaeb102bdae80622858b9973df479ef8"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.1/InkNote-Android-1.32.1.apk",
+    "size": 186586,
+    "sha256": "55e704d55e2af68410b2b722fd7ee8b439ef670667a3372bfa89e9843c4cb920"
   }
 }

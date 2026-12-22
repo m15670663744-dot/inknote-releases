@@ -1,15 +1,15 @@
 {
-  "version": "1.32.2",
-  "publishedAt": "2026-12-22T05:29:51.471Z",
-  "notes": "墨笺 v1.32.2 更新内容（仅右下角悬浮胶囊外观微调）\r\n\r\n- 按反馈改为「一圈带颜色、里面没有颜色」：去掉胶囊内部浅紫渐变，内部恢复纯白实底。\r\n- 胶囊整圈（上、下、左、右）统一为 2px 淡紫描边 #BEAAF3，形成完整可见的紫色圆环；仍为完整 9999px 胶囊圆角。\r\n- 保留紧凑尺寸：高度48px、水平内边距14px、四图标22px/线宽1.8/间距16px、距屏幕右/下各14px，及相机/识图漏斗/麦克风/紫色加号排列。\r\n- 极轻紫色阴影保留；无磨砂、模糊或玻璃。深色主题为深色底 + 淡紫圆环。\r\n- 其他顶部栏、分段栏、卡片、功能与同步均未修改。\r\n\r\n版本：桌面端与 Android 均为 v1.32.2，Android versionCode 62。",
+  "version": "1.32.3",
+  "publishedAt": "2026-12-22T05:32:44.715Z",
+  "notes": "墨笺 v1.32.3 更新内容（仅右下角悬浮胶囊描边）\r\n\r\n- 描边颜色只保留下半侧：胶囊上半圈与内部为纯白、无紫色，紫色描边只沿下半圆弧（从左右两侧中点经过底部相连），与反馈图片一致。\r\n- 实现方式：透明边框 + 双层背景（padding-box 纯白实底、border-box 上50%白色/下50%淡紫 #BEAAF3），不使用模糊、磨砂或内部渐变填充。\r\n- 胶囊内部仍为无颜色纯白；尺寸48px、9999px完整圆角、四图标与间距、位置和交互均不变；其他界面未动。\r\n- 实际计算样式验证：两条背景层分别裁剪到 padding-box 与 border-box，第二层在49.5%之后为 rgb(190,170,243)，border-color透明，内部第一层为纯白，E2E通过。\r\n\r\n版本：桌面端与 Android 均为 v1.32.3，Android versionCode 63。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.2/InkNote-1.32.2-win-x64.zip",
-    "size": 106346753,
-    "sha256": "dffda7c29e797ad62157735174e714877c2d117f93dbc9d862e5c176fddecf12"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.3/InkNote-1.32.3-win-x64.zip",
+    "size": 106347200,
+    "sha256": "1f4ecdaa81ab470011d6a495c5672107731c01860b62f4f4f261279890ab7643"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.2/InkNote-Android-1.32.2.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.32.3/InkNote-Android-1.32.3.apk",
     "size": 186586,
-    "sha256": "1525cfd53c38da6249a7e3415a6c3b643fb87aa9c22b1f9466bbd9935af340af"
+    "sha256": "ff8ba8fd7ee79af522c12073341797413617fa7023cf1d9235f1c15b630366fe"
   }
 }

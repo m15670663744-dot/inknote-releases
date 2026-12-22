@@ -1,15 +1,15 @@
 {
-  "version": "1.34.0",
-  "publishedAt": "2026-12-22T14:46:45.690Z",
-  "notes": "墨笺 v1.34.0 更新内容（全平台新 Logo）\r\n\r\n直接采用用户提供的彩色书本 + 铅笔插图作为新品牌 Logo\r\n- 原图 269×245，白底；彩色图案实际范围 x=59..216、y=63..190，即 157×127。\r\n- 保留原图白色留白比例：标准图标中图案宽度占画布 58.4%，图案在上方/下方保留原图对应白边比例；不重新放大或裁剪图案本身。\r\n- 方形图标把原始 269 宽画布等比放大到 1024 高宽画布（1024×933）再垂直居中，因此横向与纵向的白边比例与原图一致；继续保持原图标的白色圆角方形轮廓（圆角半径 224/1024）。\r\n\r\n已更新的平台与资产\r\n- 电脑端应用内：标题栏品牌标志、加载页 Logo、关于窗口 Logo（src/index.html / src/renderer.js 使用的 assets/icon.png）。\r\n- Windows 桌面程序图标：assets/icon.ico 重新生成，包含 16/24/32/48/64/128/256 多尺寸；打包脚本继续复制为 墨笺-icon.ico，桌面快捷方式和 exe 图标都会使用新 Logo。\r\n- 手机端 PWA / 应用内：mobile/icons/icon-192.png、icon-512.png、apple-touch-icon、favicon；关于墨笺弹窗新增显示新的彩色 Logo；Service Worker 缓存名升级为 v1.34.0 以刷新图标缓存。\r\n- Android 启动器：mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png，以及自适应图标前景 drawable-nodpi/ic_launcher_foreground.png。自适应前景透明画布 432×432，将原图缩放到 288 宽居中放置，白色背景由 adaptive background 提供；在启动器可见的 72dp 区域内图案宽度仍为 58.4%。\r\n- 浏览器扩展「墨笺网页剪藏」：工具栏/菜单/弹窗图标 icons/icon16.png、icon32.png、icon48.png、icon128.png 全部更新；扩展版本号升级到 1.2.1；重新打包 dist/InkNote-Edge-Clipper-1.2.1.zip。扩展弹窗顶部 .brand-icon 直接使用新 icon48。\r\n- 浏览器扩展的品牌 SVG 包装、mobile/icons/mark-*.svg 与品牌文档 master 均从新图重新生成；删除旧铅笔矢量/旧图标生成脚本，脚本 build-brand-assets.mjs + rasterize-brand-icons.py 现在统一从 assets/brand/inknote-logo-source.png 生成全部尺寸，避免后续误用旧 Logo。\r\n\r\n验证\r\n- 生成的 icon.png / PWA / Android 启动器 / ICO / Edge 图标均检查尺寸、透明通道与图案可见性。\r\n- Android APK 的版本、签名、资源与 30 个条目校验通过；电脑、手机、扩展继续沿用现有同步、笔记和手写功能，无数据变更。\r\n\r\n版本：桌面端与 Android 均为 v1.34.0，Android versionCode 65；Edge 扩展 v1.2.1。",
+  "version": "1.35.0",
+  "publishedAt": "2026-12-22T23:45:24.071Z",
+  "notes": "墨笺 v1.35.0 更新内容\r\n\r\n修复：笔记编辑页右下角仍出现首页悬浮操作栏（尤其深色主题）\r\n- 原因：末尾新增的深色胶囊规则与旧的 .m-app.is-editing .m-fab-group 隐藏规则优先级相同，后加载的 display:flex 覆盖了隐藏。\r\n- 修复：在最终样式层用 !important 明确隐藏编辑、便签、搜索、分区、笔记本标签页和笔记本选择模式中的首页悬浮栏；悬浮栏只在最近页面首页显示。已用深色主题的编辑页断言 display:none。\r\n\r\n手机端笔记本列表改为 OneNote 风格\r\n- 「笔记本列表」改为无卡片边框/无背景的平面行：左侧统一彩色笔记本图形（自定义 SVG，含装订线/标签线）、右侧笔记本名称，首行右侧显示「默认」。\r\n- 去除所有笔记本 emoji/自定义图标（包括笔记本列表、分区选择弹层、上下文栏、搜索结果路径、移动页面下拉）。数据里的旧 icon 字段只保留兼容/同步用途，界面不再展示也不可编辑。\r\n- 笔记本图形颜色来自 notebook.color，可自定义；手机新建/编辑弹窗改为「名称 + 色彩圆点」，不再有 emoji 图标网格。展开笔记本后可点「改名与颜色」。\r\n- 新增底部右下角胶囊「＋ 添加 笔记本」，与 OneNote 一致；它在笔记本标签页替代首页的相机/手写/加号栏。\r\n- 默认进入笔记本列表时全部行收起，点击行展开分区；底部「全部查看」紫色文字可展开所有笔记本分区。\r\n\r\n长按笔记本 → 选择/删除（手机）\r\n- 在笔记本列表长按任意笔记本约 520ms 进入多选模式：顶部条显示 X 关闭、已选数量、全选/取消全选、红色垃圾桶删除按钮。\r\n- 每行左侧出现单选圆圈；点圆圈或整行切换选中，选中显示淡紫圆圈 + 对勾，可多选。\r\n- 点删除弹出确认框；确认后整本笔记本及其分区/页面移入回收站（保留原笔记数据与原本的回收站恢复能力），随后自动刷新列表与同步。\r\n- 选择模式下隐藏「添加笔记本」「全部查看」「改名与颜色」，Esc/顶部 X 退出；右滑/切换标签会退出多选。\r\n\r\n电脑端笔记本侧栏同步改为 OneNote 风格\r\n- 笔记本行统一使用新的 OneNote 彩色笔记本图形（按 notebook.color 着色），去掉 emoji 图标、衬底和紧凑的控制按钮。\r\n- 字体/行高按 OneNote 侧栏调整：13.5px/500、41px 行高，名称完整显示（不再被省略号截断）；图标/颜色在深色和浅色主题均使用当前颜色。\r\n- 点击笔记本仍可展开/收起分区；悬停行仍出现原来的菜单按钮，右键也可打开编辑/删除菜单。\r\n- 「编辑笔记本」弹窗移除图标选择和旧 emoji 网格，仅保留名称与颜色自定义；删除确认不再显示 emoji。面包屑/页面位置/移动下拉/菜单标题也不再带 emoji。\r\n\r\n验证\r\n- 手机 E2E：深色编辑页 FAB display:none；笔记本行透明无边框、统一30×36图形、每本颜色不同、无 emoji、默认标签/添加笔记本/全部查看；长按进入选择模式、圆圈出现、选择数量、全选、关闭退出；通过 UI 创建自定义颜色新笔记本并长按删除，验证 IndexedDB/DOM 中移除。既有主页/手写/PDF/同步 E2E 全部通过。\r\n- 电脑 E2E：品牌、侧栏标签、刷新、手写与原有功能回归通过；截图确认侧栏使用新彩色笔记本图形和完整名称。\r\n\r\n版本：桌面端与 Android 均为 v1.35.0，Android versionCode 66。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.34.0/InkNote-1.34.0-win-x64.zip",
-    "size": 106964856,
-    "sha256": "08d330ccda1c0d6269b23d36ddf18a35cdd78a05945237faa1536bbc84f7d8c4"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.35.0/InkNote-1.35.0-win-x64.zip",
+    "size": 106966862,
+    "sha256": "3b6d88c6f8e328265246ded5a70cb20c47fdd4a4fb9d11c635f9bdab036be4ba"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.34.0/InkNote-Android-1.34.0.apk",
-    "size": 317658,
-    "sha256": "416bcc65eb724642ab780500664483b629bc0ab00a3844b2623204911edefae9"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.35.0/InkNote-Android-1.35.0.apk",
+    "size": 321754,
+    "sha256": "d89839e944572e88c5a04819c385c8d611ae91d9c5c05a69c272c67012df430b"
   }
 }

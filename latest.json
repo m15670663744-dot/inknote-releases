@@ -1,15 +1,15 @@
 {
-  "version": "1.35.1",
-  "publishedAt": "2026-12-22T23:58:13.784Z",
-  "notes": "墨笺 v1.35.1 更新内容（笔记本列表细节：图标缩小、紧凑间距、三级展开）\r\n\r\n图标缩小到只比文字略大\r\n- 手机笔记本图形从30×36缩小为18×22（笔记本名称17px），只比字体略高一点；分区选择弹层中图形同步缩小为20×24。\r\n- 二级分区标记改为 OneNote 同款彩色竖向圆头标签（13×18px），文字16px。\r\n- 三级页面图标改为细线页面轮廓（15×18px），文字15px。颜色沿用所属分区的颜色。\r\n- 电脑侧栏笔记本图形同步从24×29缩小到17×21（名称13.5px），保持图标与文字比例协调。\r\n\r\n间距缩短、分区展开改一列\r\n- 手机一级笔记本行高从62px降到50px，一级/二级/三级之间不再用大卡片隔离。\r\n- 展开笔记本后的分区不再两列网格，改为单列纵向列表；每行42px、无边框无背景，去除原来大片空白。\r\n- 三级页面行高38px；整体更紧凑，接近 OneNote 的笔记本树。\r\n\r\n三级缩进层级\r\n- 一级笔记本图标 left=16px，名称从约48px开始。\r\n- 二级分区颜色标签 left=30px（比一级图标略靠右），名称约54px开始。\r\n- 三级页面轮廓图标 left=42px（比二级再略靠右），页面名称约67px开始。\r\n- 点击一级笔记本展开/收起二级分区；点击二级分区继续展开/收起三级页面；点击三级页面直接打开笔记，返回后仍保留原笔记本/分区展开状态。\r\n- 笔记本层级默认全部收起；长按进入选择模式时也强制收起所有层级。\r\n- 展开后的「＋ 新建分区」保持笔记本树展开并停留在笔记本列表，不再跳回最近页面。\r\n\r\n验证\r\n- 手机 E2E：断言一级/二级/三级图标尺寸、文字字号、缩进差值（一级→二级14px、二级→三级12px）、两列变单列、分区点击展开后2篇页面、点击三级页面打开正确笔记、返回后保持展开；原有主流程、手写、PDF、同步全部通过。\r\n- 桌面 E2E 继续通过。\r\n\r\n版本：桌面端与 Android 均为 v1.35.1，Android versionCode 67。",
+  "version": "1.35.2",
+  "publishedAt": "2026-12-23T15:01:12.677Z",
+  "notes": "墨笺 v1.35.2 更新内容\r\n\r\n笔记本树图标改用微软 Fluent / OneNote 官方轮廓\r\n- 查阅 Microsoft Fluent System Icons 的 Notebook、Notebook Section、Notebook Subsection 24px Filled 图标，直接使用其原始 SVG path（MIT 开源图标库），不再使用手绘通用笔记本/竖条/文本轮廓代替。\r\n- 一级「笔记本」：Notebook24Filled — 彩色圆角笔记本 + 右侧三枚装订索引 + 顶部白色标签槽；颜色仍来自 notebook.color。\r\n- 二级「分区」：NotebookSection24Filled — OneNote 同款竖向彩色圆角分区标签，保留右侧书脊形状。\r\n- 三级「页面」：NotebookSubsection24Filled — OneNote 同款双页叠加轮廓，继续沿用所属分区的颜色。\r\n- 手机端完整保留三级缩进（16→30→42px）、紧凑行高（50/42/38px）；图标盒约 20–24px，只比对应 17/16/15px 文字略大，与 OneNote 比例接近。\r\n- 电脑端侧栏同步换成 Notebook24Filled 与 NotebookSection24Filled 官方形状，颜色可自定义；缩小到18px并释放原有隐藏菜单占位，笔记本和分区名称不再被省略号截断。原有悬停/右键菜单、编辑名称与颜色、删除功能保留。\r\n\r\n二、三级长按也能删除\r\n- 二级分区行新增长按（约520ms）：直接弹出「删除这个分区？」确认，确认后该分区及其中所有页面移入回收站（保留原回收站恢复数据），并自动清理当前选中上下文、展开状态；至少展开状态不会被错误保留。\r\n- 三级页面行新增长按：打开与首页笔记卡片一致的页面操作面板（加入收藏 / 移动笔记 / 创建页面副本 / 移到回收站），可继续删除到回收站。\r\n- 一级笔记本仍沿用长按多选：圆圈选择、全选、红色垃圾桶确认删除。\r\n- 长按后的延时点击抑制继续生效，避免松手时误触发展开或打开页面。\r\n\r\n右下角「＋ 添加 笔记本」去掉紫色\r\n- 去掉原来的紫色描边、紫色文字和紫色发光阴影；浅色主题改为中性灰边 + 深灰字 + 白底 + 极轻中性阴影。\r\n- 深色主题改为中性灰边 + 白字 + 深色底，不再出现紫色光环；位置、尺寸和点击行为不变。\r\n- 其他右上图标、手写/相机/麦克风胶囊及其颜色未改。\r\n\r\n验证\r\n- 手机 E2E：检查官方 SVG use 引用及尺寸；记 事本行图标20×20、分区图标24×24、页面图标22×22；三级缩进差值14px/12px；分区/页面长按删除与取消流程通过；添加笔记本按钮计算色值断言不再是紫色；笔记本创建、颜色、多选删除、手写、PDF、同步流程全部通过。\r\n- 电脑 E2E 刷新/截图通过，新官方图标渲染正常，名称完整。\r\n\r\n参考：\r\n- https://github.com/microsoft/fluentui-system-icons\r\n- https://cdn.jsdelivr.net/gh/microsoft/fluentui-system-icons@main/assets/Notebook/SVG/ic_fluent_notebook_24_filled.svg\r\n- https://cdn.jsdelivr.net/gh/microsoft/fluentui-system-icons@main/assets/Notebook%20Section/SVG/ic_fluent_notebook_section_24_filled.svg\r\n- https://cdn.jsdelivr.net/gh/microsoft/fluentui-system-icons@main/assets/Notebook%20Subsection/SVG/ic_fluent_notebook_subsection_24_filled.svg\r\n\r\n版本：桌面端与 Android 均为 v1.35.2，Android versionCode 68。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.35.1/InkNote-1.35.1-win-x64.zip",
-    "size": 106967725,
-    "sha256": "a8164bf78f6ad08f05df89894a732e6f9d3807ea6778a01b256e2bad362c273b"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.35.2/InkNote-1.35.2-win-x64.zip",
+    "size": 106969719,
+    "sha256": "1845086b0ed9623f080e2edf26f77e579ea469dcb6f40cc678a12bbd0ac21201"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.35.1/InkNote-Android-1.35.1.apk",
-    "size": 321754,
-    "sha256": "4166cc562a7256c989c7f4229c590fe64388293ad78d36f3d8be2c46f466b6e0"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.35.2/InkNote-Android-1.35.2.apk",
+    "size": 325850,
+    "sha256": "514778d05a85d7f33028936122405bbd4739dc55d9a9e4b914b9ac8d59eea195"
   }
 }

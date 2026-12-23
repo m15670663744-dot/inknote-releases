@@ -1,15 +1,15 @@
 {
-  "version": "1.35.2",
-  "publishedAt": "2026-12-23T15:01:12.677Z",
-  "notes": "墨笺 v1.35.2 更新内容\r\n\r\n笔记本树图标改用微软 Fluent / OneNote 官方轮廓\r\n- 查阅 Microsoft Fluent System Icons 的 Notebook、Notebook Section、Notebook Subsection 24px Filled 图标，直接使用其原始 SVG path（MIT 开源图标库），不再使用手绘通用笔记本/竖条/文本轮廓代替。\r\n- 一级「笔记本」：Notebook24Filled — 彩色圆角笔记本 + 右侧三枚装订索引 + 顶部白色标签槽；颜色仍来自 notebook.color。\r\n- 二级「分区」：NotebookSection24Filled — OneNote 同款竖向彩色圆角分区标签，保留右侧书脊形状。\r\n- 三级「页面」：NotebookSubsection24Filled — OneNote 同款双页叠加轮廓，继续沿用所属分区的颜色。\r\n- 手机端完整保留三级缩进（16→30→42px）、紧凑行高（50/42/38px）；图标盒约 20–24px，只比对应 17/16/15px 文字略大，与 OneNote 比例接近。\r\n- 电脑端侧栏同步换成 Notebook24Filled 与 NotebookSection24Filled 官方形状，颜色可自定义；缩小到18px并释放原有隐藏菜单占位，笔记本和分区名称不再被省略号截断。原有悬停/右键菜单、编辑名称与颜色、删除功能保留。\r\n\r\n二、三级长按也能删除\r\n- 二级分区行新增长按（约520ms）：直接弹出「删除这个分区？」确认，确认后该分区及其中所有页面移入回收站（保留原回收站恢复数据），并自动清理当前选中上下文、展开状态；至少展开状态不会被错误保留。\r\n- 三级页面行新增长按：打开与首页笔记卡片一致的页面操作面板（加入收藏 / 移动笔记 / 创建页面副本 / 移到回收站），可继续删除到回收站。\r\n- 一级笔记本仍沿用长按多选：圆圈选择、全选、红色垃圾桶确认删除。\r\n- 长按后的延时点击抑制继续生效，避免松手时误触发展开或打开页面。\r\n\r\n右下角「＋ 添加 笔记本」去掉紫色\r\n- 去掉原来的紫色描边、紫色文字和紫色发光阴影；浅色主题改为中性灰边 + 深灰字 + 白底 + 极轻中性阴影。\r\n- 深色主题改为中性灰边 + 白字 + 深色底，不再出现紫色光环；位置、尺寸和点击行为不变。\r\n- 其他右上图标、手写/相机/麦克风胶囊及其颜色未改。\r\n\r\n验证\r\n- 手机 E2E：检查官方 SVG use 引用及尺寸；记 事本行图标20×20、分区图标24×24、页面图标22×22；三级缩进差值14px/12px；分区/页面长按删除与取消流程通过；添加笔记本按钮计算色值断言不再是紫色；笔记本创建、颜色、多选删除、手写、PDF、同步流程全部通过。\r\n- 电脑 E2E 刷新/截图通过，新官方图标渲染正常，名称完整。\r\n\r\n参考：\r\n- https://github.com/microsoft/fluentui-system-icons\r\n- https://cdn.jsdelivr.net/gh/microsoft/fluentui-system-icons@main/assets/Notebook/SVG/ic_fluent_notebook_24_filled.svg\r\n- https://cdn.jsdelivr.net/gh/microsoft/fluentui-system-icons@main/assets/Notebook%20Section/SVG/ic_fluent_notebook_section_24_filled.svg\r\n- https://cdn.jsdelivr.net/gh/microsoft/fluentui-system-icons@main/assets/Notebook%20Subsection/SVG/ic_fluent_notebook_subsection_24_filled.svg\r\n\r\n版本：桌面端与 Android 均为 v1.35.2，Android versionCode 68。",
+  "version": "1.36.0",
+  "publishedAt": "2026-12-23T15:08:25.523Z",
+  "notes": "墨笺 v1.36.0 更新内容（OneNote 手机端/电脑端 App Logo 风格全平台更新）\r\n\r\n范围纠正\r\n- 上次把「OneNote 图标」理解成界面图标并换成了 Fluent Notebook/Section/Subsection，这是误改。本版已把手机和电脑的界面图标恢复到 v1.35.1 的样式与尺寸，不再改界面图标。\r\n- 保留上次要求的独立功能：笔记本/分区/页面三级长按删除、右下角「＋ 添加 笔记本」去掉紫色改为中性配色。\r\n\r\nLogo 参考与来源\r\n- 参考当前 Microsoft 365 新版 OneNote 的 App 图标（2025 起）：手机端是白色圆角方形底上的紫粉渐变无字母 Ribbon；电脑端是透明背景的紫粉渐变 Ribbon，左下叠加深紫色圆角方块 + 白色字母 N。\r\n- 参考页面：https://art-break.net/tech/?p=23756 （展示 Microsoft 365 新版移动端/PC 端图标对照）\r\n- Logo SVG 来源（公开 logo 资源）：https://github.com/pheralb/svgl/blob/main/static/library/microsoft-onenote.svg （同 Wikimedia File:Microsoft OneNote Icon (2025 - present).svg）；原始 SVG 保存在 assets/brand/onenote-desktop-source.svg。\r\n\r\n手机端 Logo（白底圆角方形 + 无字母紫粉渐变 Ribbon）\r\n- 手机端使用去掉 N 字徽章的 OneNote 新版 Ribbon（assets/brand/onenote-mobile-source.svg）。\r\n- 白色圆角方形底（1024 画布圆角228px），Ribbon 居中，宽640px=62.5%、高768px=75%，与参考截图中手机图标比例一致。\r\n- 已更新 mobile/icons/icon-192.png、icon-512.png、maskable-512.png、apple-touch-icon/favicon；Android 传统启动器 mipmap 五套密度全部更新。\r\n- Android 自适应图标前景改为透明 Ribbon：在432px前景层中宽180px高216px居中（对应可见72dp=288px区域中宽度62.5%、高度75%），背景仍用白色 adaptive background。\r\n- 手机端「关于墨笺」弹窗应用内 Logo 使用新的 mobile icon-192（白色圆角方形 Ribbon）。\r\n\r\n电脑端 Logo（透明紫粉渐变 Ribbon + 深紫 N 徽章）\r\n- 使用当前 OneNote 桌面端完整 Logo（渐变 Ribbon + 圆角深紫方块 + 白色 N），透明背景、无额外白底。\r\n- 已更新 assets/icon.png (512)、assets/icon.ico（16/24/32/48/64/128/256 多尺寸）、打包复制出的 墨笺-icon.ico、Windows 桌面快捷方式。\r\n- 电脑端应用内标题栏品牌标志、加载页、关于窗口均使用新的 desktop Logo。\r\n- Edge 扩展图标16/32/48/128 使用桌面 Logo；扩展版本升级为1.2.2并重新打包 InkNote-Edge-Clipper-1.2.2.zip。\r\n\r\n构建与验证\r\n- scripts/build-brand-assets.mjs 改为从本地官方 SVG 源用 Chromium 渲染渐变（桌面透明、移动白底圆角、满幅 maskable、Android 自适应前景、透明 mark），再由 rasterize-brand-icons.py 生成所有 PNG/ICO/SVG 包装；旧书本铅笔源图已删除，避免误用。\r\n- 验证桌面 icon.png、ICO 多尺寸，手机192/512/maskable，Android前景透明包围尺寸，Edge图标均生成成功；手机 E2E、OneNote UI 回归、电脑刷新 E2E 全通过。\r\n\r\n版本：桌面端与 Android 均为 v1.36.0，Android versionCode 69；Edge 扩展 v1.2.2。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.35.2/InkNote-1.35.2-win-x64.zip",
-    "size": 106969719,
-    "sha256": "1845086b0ed9623f080e2edf26f77e579ea469dcb6f40cc678a12bbd0ac21201"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.36.0/InkNote-1.36.0-win-x64.zip",
+    "size": 108408999,
+    "sha256": "f286dfaedc9d852eefd6611eacbac299e9768356f1b4456cb075aa55750a6bc9"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.35.2/InkNote-Android-1.35.2.apk",
-    "size": 325850,
-    "sha256": "514778d05a85d7f33028936122405bbd4739dc55d9a9e4b914b9ac8d59eea195"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.36.0/InkNote-Android-1.36.0.apk",
+    "size": 850138,
+    "sha256": "bc56c59c325fc787036cec92040b5e38c98c2babe0a4e86f6e05f0b3d2e48eb8"
   }
 }

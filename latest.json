@@ -1,15 +1,15 @@
 {
-  "version": "1.36.0",
-  "publishedAt": "2026-12-23T15:08:25.523Z",
-  "notes": "墨笺 v1.36.0 更新内容（OneNote 手机端/电脑端 App Logo 风格全平台更新）\r\n\r\n范围纠正\r\n- 上次把「OneNote 图标」理解成界面图标并换成了 Fluent Notebook/Section/Subsection，这是误改。本版已把手机和电脑的界面图标恢复到 v1.35.1 的样式与尺寸，不再改界面图标。\r\n- 保留上次要求的独立功能：笔记本/分区/页面三级长按删除、右下角「＋ 添加 笔记本」去掉紫色改为中性配色。\r\n\r\nLogo 参考与来源\r\n- 参考当前 Microsoft 365 新版 OneNote 的 App 图标（2025 起）：手机端是白色圆角方形底上的紫粉渐变无字母 Ribbon；电脑端是透明背景的紫粉渐变 Ribbon，左下叠加深紫色圆角方块 + 白色字母 N。\r\n- 参考页面：https://art-break.net/tech/?p=23756 （展示 Microsoft 365 新版移动端/PC 端图标对照）\r\n- Logo SVG 来源（公开 logo 资源）：https://github.com/pheralb/svgl/blob/main/static/library/microsoft-onenote.svg （同 Wikimedia File:Microsoft OneNote Icon (2025 - present).svg）；原始 SVG 保存在 assets/brand/onenote-desktop-source.svg。\r\n\r\n手机端 Logo（白底圆角方形 + 无字母紫粉渐变 Ribbon）\r\n- 手机端使用去掉 N 字徽章的 OneNote 新版 Ribbon（assets/brand/onenote-mobile-source.svg）。\r\n- 白色圆角方形底（1024 画布圆角228px），Ribbon 居中，宽640px=62.5%、高768px=75%，与参考截图中手机图标比例一致。\r\n- 已更新 mobile/icons/icon-192.png、icon-512.png、maskable-512.png、apple-touch-icon/favicon；Android 传统启动器 mipmap 五套密度全部更新。\r\n- Android 自适应图标前景改为透明 Ribbon：在432px前景层中宽180px高216px居中（对应可见72dp=288px区域中宽度62.5%、高度75%），背景仍用白色 adaptive background。\r\n- 手机端「关于墨笺」弹窗应用内 Logo 使用新的 mobile icon-192（白色圆角方形 Ribbon）。\r\n\r\n电脑端 Logo（透明紫粉渐变 Ribbon + 深紫 N 徽章）\r\n- 使用当前 OneNote 桌面端完整 Logo（渐变 Ribbon + 圆角深紫方块 + 白色 N），透明背景、无额外白底。\r\n- 已更新 assets/icon.png (512)、assets/icon.ico（16/24/32/48/64/128/256 多尺寸）、打包复制出的 墨笺-icon.ico、Windows 桌面快捷方式。\r\n- 电脑端应用内标题栏品牌标志、加载页、关于窗口均使用新的 desktop Logo。\r\n- Edge 扩展图标16/32/48/128 使用桌面 Logo；扩展版本升级为1.2.2并重新打包 InkNote-Edge-Clipper-1.2.2.zip。\r\n\r\n构建与验证\r\n- scripts/build-brand-assets.mjs 改为从本地官方 SVG 源用 Chromium 渲染渐变（桌面透明、移动白底圆角、满幅 maskable、Android 自适应前景、透明 mark），再由 rasterize-brand-icons.py 生成所有 PNG/ICO/SVG 包装；旧书本铅笔源图已删除，避免误用。\r\n- 验证桌面 icon.png、ICO 多尺寸，手机192/512/maskable，Android前景透明包围尺寸，Edge图标均生成成功；手机 E2E、OneNote UI 回归、电脑刷新 E2E 全通过。\r\n\r\n版本：桌面端与 Android 均为 v1.36.0，Android versionCode 69；Edge 扩展 v1.2.2。",
+  "version": "1.37.0",
+  "publishedAt": "2026-12-24T14:36:34.898Z",
+  "notes": "墨笺 v1.37.0 更新内容\r\n\r\n一、手机端细节调整\r\n- 右下角「添加 笔记本 / 添加 分区」按钮去掉灰色边框、去掉紫色，改为整个按钮单一中性色块（浅色：浅灰底+深灰字；深色：深灰底+白字），无阴影。\r\n- 手机左上角三道杠菜单按钮去掉底部灰色圆形背景，只保留图标。\r\n- 最近访问页面中无正文预览的笔记：不再显示「没有预览」或占位空白，只显示标题与时间；无标题显示「未命名」；卡片最小高度从168px缩短到96px，瀑布流估算同步缩短。\r\n- 顶端排序 / 单双列按钮只在「笔记本列表」主界面隐藏（排序、双列仍保留在最近页面及其它页面）；笔记本列表只保留左上菜单与右上搜索。\r\n- 手机端移除「全部查看」入口及对应逻辑。\r\n- 退出应用后重新进入（冷启动）强制回到「最近访问的页面」作为首页，不再恢复上次停留的笔记本列表。\r\n- 冷启动新增过渡启动页：居中显示当前手机 App Logo，纯白背景；暗色模式使用纯黑背景；启动完成后渐隐移除并恢复常规主题背景。主题预加载脚本把首屏背景设为纯白/纯黑，减少白闪。\r\n- 笔记本不再下拉展开：点击一级笔记本打开全新「笔记本分区」界面（顶部返回 + 笔记本名称 + 分区数量，下面单列分区列表，右下角单一色块「添加 分区」，并提供「改名与颜色」）。点击二级分区再打开全新页面列表界面；返回按笔记本列表 ← 分区列表 ← 页面列表逐级返回，从页面编辑返回保持原分区页面列表。\r\n\r\n二、电脑端 & 手机端 PDF 编辑新增橡皮擦\r\n- PDF 批注工具栏新增橡皮擦图标。\r\n- 橡皮擦支持点击或按住拖动：接触到的笔画/直线、高亮矩形、文字批注整条删除（删除带箭头文字时同时删除箭头）。\r\n- 擦除实时重绘并保存、同步；手机和电脑使用相同命中判定（线段距离、高亮区域、文字框/箭头线段）。\r\n- 手机和电脑手写笔记原有橡皮擦保留并增加自动化验证：可点击笔画将其擦除并持久化。\r\n\r\n三、PDF 文字批注 / 文字箭头可点击重新编辑（手机 + 电脑）\r\n- 浏览模式下文字批注可点击（手型 pointer），手机点按或电脑单击已添加的文字批注，重新打开预填内容的编辑弹窗（标题「编辑文字批注」）。\r\n- 可修改文字内容；箭头复选框可保留已有箭头、取消箭头，或勾选后按提示重新点击目标位置生成箭头。\r\n- 修改保存后立即重绘、写入 pdfAnnotations 并同步；原文字颜色保留；取消箭头会同时清除指向线。\r\n- 添加新文字/文字箭头流程保持不变。\r\n\r\n四、回归验证\r\n- 手机 E2E：启动白底/暗色纯黑底 Logo splash 可见并自动消失；冷启动带上次 notebooks tab 仍落到最近访问；无预览卡片仅显示标题、高度缩短；笔记本列表隐藏排序/布局/查看全部且菜单按钮透明；添加按钮无边框单色；点击一级→新分区界面→点击二级→新页面界面→打开页面→逐级返回；二三级长按删除通过；PDF 文字批注编辑保留箭头、橡皮擦逐项擦除高亮/笔画/文字箭头并落盘清空；手写橡皮擦清空笔画；其它主流程、PDF、手写、同步通过。\r\n- 电脑 E2E：PDF 画笔/高亮/文字箭头创建、文字点击重编辑、橡皮擦擦除并重载确认清除；手写创建/预览/重载/橡皮擦清空；桌面刷新回归通过。\r\n\r\n版本：桌面端与 Android 均为 v1.37.0，Android versionCode 70；Edge 扩展仍为 v1.2.2。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.36.0/InkNote-1.36.0-win-x64.zip",
-    "size": 108408999,
-    "sha256": "f286dfaedc9d852eefd6611eacbac299e9768356f1b4456cb075aa55750a6bc9"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.0/InkNote-1.37.0-win-x64.zip",
+    "size": 108411721,
+    "sha256": "42f97105eba018be255592f997c961b2f9a974a4bb497feddb963438b1df2960"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.36.0/InkNote-Android-1.36.0.apk",
-    "size": 850138,
-    "sha256": "bc56c59c325fc787036cec92040b5e38c98c2babe0a4e86f6e05f0b3d2e48eb8"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.0/InkNote-Android-1.37.0.apk",
+    "size": 854234,
+    "sha256": "0b5660d2cea0e78ccd17b97e84c0ec0169067fb0636b4cb24b48d39f45adf397"
   }
 }

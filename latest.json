@@ -1,15 +1,15 @@
 {
-  "version": "1.37.1",
-  "publishedAt": "2026-12-24T14:44:06.547Z",
-  "notes": "墨笺 v1.37.1 更新内容（手机端细节优化）\r\n\r\n1. Logo 加载过渡仅在大退后重新打开时显示\r\n- 使用 sessionStorage 标记 inknote.mobile.splashShown.v1：新会话（应用进程被彻底关闭后重新打开、或新的 PWA 会话）才显示加载 Logo；应用内页面刷新/热重载等仍属同一会话，不再重复显示。\r\n- theme-boot.js 在首屏绘制前决定是否启用 m-first-launch；非冷启动时直接不显示 splash，并设置正常主题背景；冷启动保持纯白底（暗色模式纯黑底）。\r\n- 启动页时长明显缩短：最短展示从 560ms 缩短到 160ms，淡出从 220ms 缩短到 120ms，移除延时从 260ms 缩短到 140ms（总计约 300ms；数据未加载完仍会等待数据）。加载完恢复常规主题。\r\n\r\n2. 二级（笔记本分区界面）与三级（分区页面界面）的排序/单双列按钮去掉\r\n- 之前只隐藏了笔记本列表主界面的「按顺序」排序按钮与单双列布局按钮；本版在 collection 界面（二级与三级共用）也隐藏这两个按钮，只保留左上菜单、右上搜索，搜索自动靠右。\r\n- 最近访问页面主页仍保留排序与单双列切换，不影响原有使用。\r\n\r\n3. 手机笔记卡片稍微紧凑\r\n- 首页双列/单列笔记卡片：列间距 12px→10px，内边距 16px→14px，普通卡片最小高度 168px→152px。\r\n- 摘要与标题间距 6px→5px，底部时间区上间距 12px→8px；标题/摘要字号和 4 行摘要仍保持可读。\r\n- 无预览笔记卡片仍只显示标题/未命名、不显示「没有预览」，保持 96px 紧凑高度。\r\n\r\n验证：手机综合 E2E 通过，包含冷启动显示白底/暗黑底 Logo、同会话 reload 不显示 splash 且无 m-first-launch 状态、冷启动重置最近访问、二级/三级页面排序与双栏按钮隐藏、搜索仍可见、卡片 padding 14px 与无预览卡片断言；手机 OneNote UI E2E 通过（二级/三级按钮隐藏与页面打开/返回流程）。\r\n\r\n版本：桌面端与 Android v1.37.1，Android versionCode 71；Edge 扩展仍为 v1.2.2。桌面端本版无功能变化，仅随版本号重新打包保持一致。",
+  "version": "1.37.2",
+  "publishedAt": "2026-12-24T14:49:22.488Z",
+  "notes": "墨笺 v1.37.2 更新内容\r\n\r\n- 冷启动 Logo 加载过渡进一步缩短到约 100ms：从手机脚本开始计时，最短展示改为 100ms，移除原来的淡出与额外移除延时，到点直接移除过渡层并显示常规页面。\r\n- 仍然只在真正大退后重新打开（新会话）时才显示：沿用 sessionStorage 的 inknote.mobile.splashShown.v1 标记，普通刷新/同一会话重载不显示，主题首屏背景处理不变（浅色纯白、暗色纯黑）。\r\n- 如果设备较慢、数据加载本身超过 100ms，则会加载完后立即移除，不会再额外等待；正常情况下约 100ms 即显示首页。\r\n- 手机端其余界面与功能保持不变（二级/三级界面已无排序与双栏按钮，笔记卡片保持紧凑，PDF 橡皮擦/文字重编辑、启动后最近访问首页等沿用 v1.37.x）。\r\n\r\n验证：手机综合 E2E 通过，自动测量冷启动 splash 展示时长（约 100ms 范围断言），验证同会话 reload 不触发 splash/不设置 m-first-launch，新会话冷启动可显示且背景纯白/纯黑。Android APK 构建与签名测试通过。\r\n\r\n版本：桌面端与 Android v1.37.2，Android versionCode 72；Edge 扩展仍为 v1.2.2。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.1/InkNote-1.37.1-win-x64.zip",
-    "size": 108412533,
-    "sha256": "5d6e7efff1ff6501e15b339cd41dc1aa134c6f575824f489e1c931c2ce7cecd8"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.2/InkNote-1.37.2-win-x64.zip",
+    "size": 108412918,
+    "sha256": "d7315c6fbad028bb9b8aac62bac2d7d8ae5eb8a7e06f7d8991f3fe9e49e2ae5a"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.1/InkNote-Android-1.37.1.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.2/InkNote-Android-1.37.2.apk",
     "size": 854234,
-    "sha256": "44ec91b525e6744ec4a96c195da8622390138d12204cc13f2b6d9dd69de21103"
+    "sha256": "c532bc8e114868910c71f9685cb26dca032eeb295e0c5b005b40c0daac43914d"
   }
 }

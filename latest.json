@@ -1,15 +1,15 @@
 {
-  "version": "1.37.2",
-  "publishedAt": "2026-12-24T14:49:22.488Z",
-  "notes": "墨笺 v1.37.2 更新内容\r\n\r\n- 冷启动 Logo 加载过渡进一步缩短到约 100ms：从手机脚本开始计时，最短展示改为 100ms，移除原来的淡出与额外移除延时，到点直接移除过渡层并显示常规页面。\r\n- 仍然只在真正大退后重新打开（新会话）时才显示：沿用 sessionStorage 的 inknote.mobile.splashShown.v1 标记，普通刷新/同一会话重载不显示，主题首屏背景处理不变（浅色纯白、暗色纯黑）。\r\n- 如果设备较慢、数据加载本身超过 100ms，则会加载完后立即移除，不会再额外等待；正常情况下约 100ms 即显示首页。\r\n- 手机端其余界面与功能保持不变（二级/三级界面已无排序与双栏按钮，笔记卡片保持紧凑，PDF 橡皮擦/文字重编辑、启动后最近访问首页等沿用 v1.37.x）。\r\n\r\n验证：手机综合 E2E 通过，自动测量冷启动 splash 展示时长（约 100ms 范围断言），验证同会话 reload 不触发 splash/不设置 m-first-launch，新会话冷启动可显示且背景纯白/纯黑。Android APK 构建与签名测试通过。\r\n\r\n版本：桌面端与 Android v1.37.2，Android versionCode 72；Edge 扩展仍为 v1.2.2。",
+  "version": "1.37.3",
+  "publishedAt": "2026-12-24T14:53:35.208Z",
+  "notes": "墨笺 v1.37.3 更新内容\r\n\r\n- 按你要求，手机端启动 Logo 加载界面（splash）已完全去掉。\r\n- 冷启动（大退后重新打开）不再显示任何加载过渡页，不再等待 100ms，也不再有 m-first-launch/sessionStorage 相关逻辑；直接进入最近访问的页面首页。\r\n- 保留冷启动首页行为：退出后重新打开仍然强制回到「最近访问的页面」，而不是记住上次停留在笔记本列表；常规主题首屏背景仍由 theme-boot.js 正确预置，暗色不白闪、浅色不黑闪。\r\n- 手机端其它 v1.37.x 功能不变：二级/三级界面无排序与双栏按钮，笔记卡片紧凑，PDF 橡皮擦与文字重编辑，手写橡皮擦等。\r\n- 旧的 docs/mobile-splash-dark.png 截图已删除，避免保留已移除功能的过时截图。\r\n\r\n验证：手机综合 E2E 与 OneNote UI E2E 通过，断言启动页面无 #m-splash、冷启动直接进入最近访问页面且无 m-first-launch 状态，所有原有手势/长按/PDF/手写/界面流程回归通过。\r\n\r\n版本：桌面端与 Android v1.37.3，Android versionCode 73；Edge 扩展仍为 v1.2.2。",
   "windows": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.2/InkNote-1.37.2-win-x64.zip",
-    "size": 108412918,
-    "sha256": "d7315c6fbad028bb9b8aac62bac2d7d8ae5eb8a7e06f7d8991f3fe9e49e2ae5a"
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.3/InkNote-1.37.3-win-x64.zip",
+    "size": 108413243,
+    "sha256": "6e1fb3d423be13a9c66348a6c94ade3d99c1c93fa954cf72643e346cf1ed89ef"
   },
   "android": {
-    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.2/InkNote-Android-1.37.2.apk",
+    "url": "https://github.com/m15670663744-dot/inknote-releases/releases/download/v1.37.3/InkNote-Android-1.37.3.apk",
     "size": 854234,
-    "sha256": "c532bc8e114868910c71f9685cb26dca032eeb295e0c5b005b40c0daac43914d"
+    "sha256": "15c5f45f2a46a283cc834c58dfc0f576bbbf6119c165fc38e53f6cd8d653c2c5"
   }
 }
